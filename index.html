@@ -3,41 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roll Eat — By Israel Edri | סושי טרי בהזמנה אישית</title>
-  <meta name="description" content="Roll Eat — By Israel Edri. סושי טרי, כשר ואיכותי בהזמנה אישית. איסוף עצמי מרחוב יעקב דורי 8, נאות שמיר, רמלה." />
+  <title>Roll Eat — By Israel Edri | סושי שף ביתי בהזמנה אישית</title>
+  <meta name="description" content="Roll Eat — By Israel Edri. סושי טרי מחומרי גלם מובחרים וכשרים בהכנה אישית. איסוף עצמי מרחוב יעקב דורי 8, נאות שמיר, רמלה." />
 
-  <!-- תגיות לתצוגה מקדימה יפה כששולחים את הקישור בוואטסאפ -->
-  <meta property="og:title" content="Roll Eat — By Israel Edri | הזמנות סושי" />
-  <meta property="og:description" content="רולים טריים מחומרים איכותיים וכשרים בהכנה אישית. לחצו לבחירה והזמנה מהירה בוואטסאפ (איסוף עצמי מנאות שמיר, רמלה)." />
+  <!-- תגיות שיתוף לוואטסאפ -->
+  <meta property="og:title" content="Roll Eat — By Israel Edri | תפריט והזמנות" />
+  <meta property="og:description" content="סושי טרי מגולגל במקום מחומרי גלם כשרים ואיכותיים. איסוף עצמי מנאות שמיר, רמלה." />
   <meta property="og:image" content="logo.jpg" />
   <meta property="og:type" content="website" />
 
-  <!-- פונטים בעברית ובאנגלית -->
+  <!-- פונטים יוקרתיים לעברית ולאנגלית -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@600;700;900&family=Heebo:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-paper: #FAF6F0;
-      --bg-surface: #FFFFFF;
-      --bg-warm-tint: #F3ECE1;
-      --ink-primary: #1B1B1A;
-      --ink-secondary: #57524B;
-      --accent-salmon: #E85D3F;
-      --accent-salmon-hover: #D24B2E;
-      --accent-avocado: #4F7942;
-      --accent-gold: #A37B45;
-      --accent-sakura: #F6D5DB;
-      --whatsapp-green: #1F8E4B;
-      --whatsapp-green-hover: #17733B;
-      --border-subtle: rgba(163, 123, 69, 0.22);
-      --shadow-soft: 0 10px 30px rgba(27, 27, 26, 0.06);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --font-display: 'Frank Ruhl Libre', serif;
-      --font-sans: 'Inter', 'Heebo', Arial, sans-serif;
+      /* פלטת Omakase & Washi */
+      --bg-washi: #F7F3EC;
+      --bg-card: #FCFBF8;
+      --bg-stone: #EFE9DF;
+      --ink-sumi: #171614;
+      --ink-muted: #5C564E;
+      --ink-light: #8A8175;
+      --accent-vermilion: #C84B31;
+      --accent-vermilion-dark: #A63A23;
+      --accent-bamboo: #9B7844;
+      --accent-matcha: #3D5A3C;
+      --wa-color: #1D7A42;
+      --wa-color-hover: #156033;
+      --hairline: rgba(23, 22, 20, 0.12);
+      --hairline-gold: rgba(155, 120, 68, 0.35);
+
+      --font-he-display: 'Frank Ruhl Libre', serif;
+      --font-en-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Heebo', Arial, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-editorial: 0 18px 45px rgba(23, 22, 20, 0.07);
     }
 
     * {
@@ -51,530 +56,706 @@
     }
 
     body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-paper);
-      color: var(--ink-primary);
+      font-family: var(--font-body);
+      background-color: var(--bg-washi);
+      /* מרקם נייר יפני עדין */
+      background-image:
+        radial-gradient(rgba(155, 120, 68, 0.07) 1px, transparent 0),
+        radial-gradient(rgba(23, 22, 20, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--ink-sumi);
       line-height: 1.7;
       word-spacing: 0.04em;
-      padding-bottom: 90px;
+      padding-bottom: 88px;
     }
 
-    /* סרגל עליון */
-    .topbar {
+    /* פס הכרזה עליון כהה */
+    .announcement-strip {
+      background: var(--ink-sumi);
+      color: #EAE3D5;
+      font-size: 0.82rem;
+      letter-spacing: 0.01em;
+      padding: 0.45rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--accent-bamboo);
+    }
+
+    .announcement-strip span {
+      color: #DFC08E;
+      font-weight: 500;
+    }
+
+    /* הדר דק ואלגנטי */
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(250, 246, 240, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.75rem 1.25rem;
+      background: rgba(247, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .topbar-inner {
-      max-width: 1040px;
+    .header-inner {
+      max-width: 1100px;
       margin: 0 auto;
+      padding: 0.75rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
 
-    .brand-mini {
+    .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.85rem;
       text-decoration: none;
-      color: var(--ink-primary);
+      color: var(--ink-sumi);
     }
 
-    .brand-mini img {
-      width: 40px;
-      height: 40px;
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--accent-gold);
+      border: 1px solid var(--accent-bamboo);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
 
-    .brand-mini-text strong {
-      display: block;
-      font-size: 1rem;
-      line-height: 1.2;
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
     }
 
-    .brand-mini-text span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--accent-gold);
-      font-weight: 600;
+    .brand-titles .main-name {
+      font-family: var(--font-en-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink-sumi);
     }
 
-    .topbar-actions {
+    .brand-titles .sub-name {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--accent-bamboo);
+    }
+
+    .header-nav {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 1.25rem;
     }
 
-    .btn-call {
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-sumi);
+    }
+
+    .phone-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--ink-primary);
+      gap: 0.45rem;
+      padding: 0.45rem 0.95rem;
+      border: 1px solid var(--hairline-gold);
+      background: var(--bg-card);
+      color: var(--ink-sumi);
       text-decoration: none;
+      border-radius: var(--radius-sm);
       font-size: 0.88rem;
       font-weight: 600;
       transition: all 0.2s ease;
     }
 
-    .btn-call:hover {
-      border-color: var(--accent-gold);
-      background: var(--bg-warm-tint);
+    .phone-pill:hover {
+      background: var(--ink-sumi);
+      color: #F7F3EC;
+      border-color: var(--ink-sumi);
     }
 
-    /* אזור פתיחה - Hero */
+    /* מעטפת ראשית */
     .container {
-      max-width: 1040px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: 0 1.5rem;
     }
 
-    .hero {
-      padding: 2.25rem 0 2.5rem;
+    /* Hero בסגנון מגזין / מסעדת שף */
+    .hero-section {
+      padding: 3rem 0 3.25rem;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.25rem;
+      gap: 3rem;
       align-items: center;
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .badge {
+    .editorial-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      gap: 0.65rem;
+      margin-bottom: 1.1rem;
     }
 
-    .badge-kosher {
-      background: rgba(79, 121, 66, 0.12);
-      color: var(--accent-avocado);
-      border: 1px solid rgba(79, 121, 66, 0.25);
-    }
-
-    .badge-fresh {
-      background: rgba(232, 93, 63, 0.1);
-      color: var(--accent-salmon);
-      border: 1px solid rgba(232, 93, 63, 0.22);
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
-      line-height: 1.2;
-      color: var(--ink-primary);
-      margin-bottom: 0.75rem;
-    }
-
-    .hero h1 .subtitle-en {
-      display: block;
-      font-family: var(--font-sans);
-      font-size: clamp(1.05rem, 2vw, 1.35rem);
-      font-weight: 700;
-      color: var(--accent-gold);
-      margin-top: 0.25rem;
-    }
-
-    .hero-desc {
-      color: var(--ink-secondary);
-      font-size: 1.05rem;
-      margin-bottom: 1.5rem;
-      max-width: 52ch;
-    }
-
-    /* כרטיס מיקום ואיסוף עצמי */
-    .pickup-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.1rem 1.25rem;
-      box-shadow: var(--shadow-soft);
-      margin-bottom: 1.5rem;
-    }
-
-    .pickup-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .pickup-info strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--ink-primary);
-    }
-
-    .pickup-info span {
-      display: block;
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.4rem 0.8rem;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      text-decoration: none;
-      background: var(--bg-warm-tint);
-      color: var(--ink-primary);
-      border: 1px solid var(--border-subtle);
-      transition: 0.2s ease;
-    }
-
-    .nav-pill:hover {
-      background: var(--accent-gold);
-      color: #fff;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn-primary {
+    /* חותמת יפנית אדומה Hanko */
+    .hanko-stamp {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      background: var(--accent-salmon);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.85rem 1.6rem;
-      border-radius: var(--radius-sm);
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--accent-vermilion);
+      color: var(--accent-vermilion);
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 1rem;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      border-radius: 3px;
+      line-height: 1;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-salmon-hover);
-      transform: translateY(-1px);
-    }
-
-    /* מסגרת הלוגו */
-    .logo-showcase {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .logo-frame {
-      width: 100%;
-      max-width: 360px;
-      aspect-ratio: 1 / 1;
-      border-radius: 28px;
-      padding: 12px;
-      background: linear-gradient(145deg, #ffffff, #f2e9dc);
-      border: 1.5px solid var(--border-subtle);
-      box-shadow: 0 20px 45px rgba(163, 123, 69, 0.16);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .logo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 20px;
-      display: block;
-    }
-
-    /* כותרות אזורים */
-    .section-header {
-      margin: 2.5rem 0 1.25rem;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 0.65rem;
-    }
-
-    .section-header h2 {
-      font-family: var(--font-display);
-      font-size: 1.85rem;
-      color: var(--ink-primary);
-    }
-
-    .section-note {
-      font-size: 0.9rem;
-      color: var(--accent-gold);
+    .kicker-text {
+      font-size: 0.88rem;
       font-weight: 600;
+      color: var(--accent-bamboo);
     }
 
-    /* טאבים של קטגוריות */
-    .category-tabs {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding-bottom: 0.5rem;
+    .hero-title {
+      font-family: var(--font-he-display);
+      font-size: clamp(2.35rem, 4.4vw, 3.45rem);
+      font-weight: 900;
+      line-height: 1.14;
+      color: var(--ink-sumi);
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-signature {
+      font-family: var(--font-en-display);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 600;
+      color: var(--accent-bamboo);
+      display: block;
       margin-bottom: 1.25rem;
     }
 
-    .tab-btn {
-      padding: 0.5rem 1.1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--ink-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.92rem;
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 50ch;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+    }
+
+    /* פס יתרונות נקי ללא אייקונים ילדותיים */
+    .pillars-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding: 0.9rem 0;
+      margin-bottom: 1.75rem;
+      border-block: 1px solid var(--hairline);
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: 0.2s ease;
+      color: var(--ink-sumi);
     }
 
-    .tab-btn.active {
-      background: var(--ink-primary);
-      color: #fff;
-      border-color: var(--ink-primary);
+    .pillar-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-matcha);
     }
 
-    /* רשת התפריט */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    .pillar-dot.red {
+      background: var(--accent-vermilion);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 1rem;
     }
 
-    .menu-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+    .btn-editorial-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: var(--ink-sumi);
+      color: #F7F3EC;
+      text-decoration: none;
+      padding: 0.9rem 1.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.98rem;
+      font-weight: 600;
+      border: 1px solid var(--ink-sumi);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-editorial-primary:hover {
+      background: var(--accent-vermilion);
+      border-color: var(--accent-vermilion);
+      transform: translateY(-2px);
+    }
+
+    .btn-editorial-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.9rem 1.35rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-gold);
+      background: transparent;
+      color: var(--ink-sumi);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-editorial-secondary:hover {
+      background: var(--bg-stone);
+    }
+
+    /* תצוגת הלוגו במסגרת ארכיטקטונית */
+    .logo-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .logo-frame-outer {
+      width: 100%;
+      max-width: 390px;
+      padding: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-editorial);
+      position: relative;
+    }
+
+    .logo-frame-outer::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(155, 120, 68, 0.2);
+      border-radius: 13px;
+      pointer-events: none;
+    }
+
+    .logo-frame-outer img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* סרגל מיקום ואיסוף עצמי */
+    .location-banner {
+      margin-top: 2.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-inline-start: 4px solid var(--accent-bamboo);
       border-radius: var(--radius-md);
-      padding: 1.15rem;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .location-details strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--ink-sumi);
+    }
+
+    .location-details span {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .map-actions {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .map-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      background: var(--bg-washi);
+      color: var(--ink-sumi);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .map-btn:hover {
+      border-color: var(--ink-sumi);
+      background: var(--ink-sumi);
+      color: #fff;
+    }
+
+    /* אזור התפריט - עיצוב מסעדת שף */
+    .menu-section {
+      padding: 3.5rem 0 2rem;
+    }
+
+    .menu-header-block {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .menu-header-block .jp-sub {
+      font-family: var(--font-en-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-bamboo);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .menu-header-block h2 {
+      font-family: var(--font-he-display);
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      font-weight: 900;
+      color: var(--ink-sumi);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-header-block p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    /* טאבים אלגנטיים */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-tab {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      color: var(--ink-muted);
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--ink-sumi);
+      color: var(--ink-sumi);
+    }
+
+    .filter-tab.active {
+      background: var(--ink-sumi);
+      color: #F7F3EC;
+      border-color: var(--ink-sumi);
+      font-weight: 600;
+    }
+
+    /* קטגוריות תפריט */
+    .category-group {
+      margin-bottom: 2.75rem;
+    }
+
+    .category-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .category-heading h3 {
+      font-family: var(--font-he-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink-sumi);
+      white-space: nowrap;
+    }
+
+    .category-heading::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: var(--hairline-gold);
+    }
+
+    .rolls-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .roll-item {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1rem;
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .menu-card:hover {
-      border-color: var(--accent-gold);
+    .roll-item:hover {
+      border-color: var(--accent-bamboo);
+      box-shadow: 0 8px 24px rgba(23, 22, 20, 0.05);
     }
 
-    .menu-card.in-cart {
-      border-color: var(--accent-salmon);
-      background: #FFFDFB;
+    .roll-item.selected {
+      border-color: var(--accent-vermilion);
+      background: #FFFDF9;
     }
 
-    .item-top {
+    .roll-head {
       display: flex;
+      align-items: baseline;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
     }
 
-    .item-title {
-      font-size: 1.1rem;
+    .roll-name-en {
+      font-family: var(--font-en-display);
+      font-size: 1.45rem;
       font-weight: 700;
-      color: var(--ink-primary);
+      color: var(--ink-sumi);
+      line-height: 1.2;
+      direction: ltr;
+      text-align: right;
     }
 
-    .item-tag {
-      font-size: 0.75rem;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      background: var(--bg-warm-tint);
-      color: var(--accent-gold);
+    .roll-type-badge {
+      font-size: 0.76rem;
       font-weight: 600;
+      color: var(--accent-bamboo);
+      border: 1px solid var(--hairline-gold);
+      padding: 0.12rem 0.55rem;
+      border-radius: 4px;
       white-space: nowrap;
     }
 
-    .item-desc {
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-      margin-top: 0.35rem;
+    .roll-ingredients {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
     }
 
-    .item-bottom {
+    .roll-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 0.75rem;
-      border-top: 1px dashed var(--border-subtle);
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--hairline);
     }
 
-    .item-price {
+    .price-status {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-bamboo);
+    }
+
+    .price-tag {
       font-size: 1.1rem;
       font-weight: 700;
-      color: var(--ink-primary);
+      color: var(--ink-sumi);
     }
 
-    .qty-controls {
+    .stepper {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 0.2rem;
+      gap: 0.55rem;
+      background: var(--bg-washi);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem 0.35rem;
     }
 
-    .qty-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+    .step-btn {
+      width: 28px;
+      height: 28px;
       border: none;
-      background: var(--bg-surface);
-      color: var(--ink-primary);
-      font-size: 1.15rem;
+      border-radius: 4px;
+      background: var(--bg-card);
+      color: var(--ink-sumi);
+      font-size: 1.1rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
       transition: 0.15s ease;
     }
 
-    .qty-btn.add {
-      background: var(--accent-salmon);
-      color: #fff;
+    .step-btn.plus {
+      background: var(--ink-sumi);
+      color: #F7F3EC;
     }
 
-    .qty-btn:active {
-      transform: scale(0.92);
+    .step-btn.plus:hover {
+      background: var(--accent-vermilion);
     }
 
-    .qty-value {
-      min-width: 22px;
+    .step-count {
+      min-width: 20px;
       text-align: center;
       font-weight: 700;
       font-size: 0.95rem;
     }
 
-    /* אזור סיכום ושליחת הזמנה */
-    .checkout-box {
-      margin-top: 2.75rem;
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-subtle);
+    /* פאנל הזמנה לוואטסאפ */
+    .order-panel {
+      margin-top: 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline-gold);
       border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-soft);
+      padding: 2rem;
+      box-shadow: var(--shadow-editorial);
     }
 
-    .checkout-grid {
+    .order-panel-header {
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .order-panel-header h2 {
+      font-family: var(--font-he-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .order-panel-header span {
+      font-size: 0.88rem;
+      color: var(--accent-bamboo);
+      font-weight: 600;
+    }
+
+    .order-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.75rem;
-      margin-top: 1rem;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2rem;
     }
 
-    .cart-summary-list {
-      background: var(--bg-paper);
+    .summary-box {
+      background: var(--bg-washi);
+      border: 1px solid var(--hairline);
       border-radius: var(--radius-md);
-      padding: 1.1rem;
-      border: 1px solid var(--border-subtle);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .cart-empty {
-      color: var(--ink-secondary);
+    .summary-empty {
       text-align: center;
-      padding: 1.5rem 0.5rem;
+      color: var(--ink-light);
+      padding: 2rem 1rem;
       font-size: 0.95rem;
     }
 
-    .cart-row {
+    .summary-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.5rem 0;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--hairline);
       font-size: 0.95rem;
     }
 
-    .cart-row:last-child {
+    .summary-line:last-child {
       border-bottom: none;
     }
 
-    .cart-total-bar {
-      margin-top: 1rem;
-      padding-top: 0.85rem;
-      border-top: 2px solid var(--border-subtle);
+    .summary-footer {
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1.5px solid var(--ink-sumi);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.2rem;
       font-weight: 700;
+      font-size: 1.1rem;
     }
 
-    .form-group {
+    .field-group {
       margin-bottom: 1rem;
     }
 
-    .form-group label {
+    .field-group label {
       display: block;
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.92rem;
       margin-bottom: 0.35rem;
+      color: var(--ink-sumi);
     }
 
-    .form-control {
+    .input-field {
       width: 100%;
-      padding: 0.7rem 0.9rem;
+      padding: 0.72rem 0.9rem;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-paper);
-      font-family: var(--font-sans);
-      font-size: 1rem;
-      color: var(--ink-primary);
+      border: 1px solid var(--hairline);
+      background: var(--bg-washi);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--ink-sumi);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .form-control:focus {
-      outline: 2px solid var(--accent-gold);
-      border-color: transparent;
+    .input-field:focus {
+      outline: none;
+      border-color: var(--ink-sumi);
       background: #fff;
     }
 
-    .payment-options {
+    .payment-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 0.5rem;
     }
 
-    .pay-chip {
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-paper);
+    .pay-option {
+      padding: 0.6rem 0.5rem;
+      border: 1px solid var(--hairline);
       border-radius: var(--radius-sm);
-      padding: 0.6rem 0.4rem;
+      background: var(--bg-washi);
       text-align: center;
       font-size: 0.9rem;
       font-weight: 600;
@@ -582,54 +763,50 @@
       transition: 0.15s ease;
     }
 
-    .pay-chip.selected {
-      background: var(--ink-primary);
-      color: #fff;
-      border-color: var(--ink-primary);
+    .pay-option.active {
+      background: var(--ink-sumi);
+      color: #F7F3EC;
+      border-color: var(--ink-sumi);
     }
 
-    .btn-whatsapp {
+    .btn-wa-submit {
       width: 100%;
       margin-top: 0.5rem;
       padding: 0.95rem 1.25rem;
-      border-radius: var(--radius-sm);
       border: none;
-      background: var(--whatsapp-green);
+      border-radius: var(--radius-sm);
+      background: var(--wa-color);
       color: #fff;
-      font-family: var(--font-sans);
-      font-size: 1.05rem;
+      font-family: var(--font-body);
+      font-size: 1.02rem;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
       transition: background 0.2s ease;
     }
 
-    .btn-whatsapp:hover {
-      background: var(--whatsapp-green-hover);
+    .btn-wa-submit:hover {
+      background: var(--wa-color-hover);
     }
 
-    /* סרגל צף בתחתית המסך */
-    .floating-bar {
+    /* סרגל תחתון צף */
+    .dock-bar {
       position: fixed;
       bottom: 0;
       inset-inline: 0;
-      background: var(--ink-primary);
-      color: #fff;
-      padding: 0.75rem 1.25rem;
+      background: var(--ink-sumi);
+      color: #F7F3EC;
+      padding: 0.8rem 1.5rem;
       z-index: 50;
       display: none;
-      box-shadow: 0 -6px 20px rgba(0,0,0,0.15);
+      border-top: 1px solid var(--accent-bamboo);
     }
 
-    .floating-bar.visible {
+    .dock-bar.show {
       display: block;
     }
 
-    .floating-inner {
-      max-width: 1040px;
+    .dock-inner {
+      max-width: 1100px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -637,280 +814,344 @@
       gap: 1rem;
     }
 
-    .floating-btn {
-      background: var(--accent-salmon);
+    .dock-cta {
+      background: var(--accent-vermilion);
       color: #fff;
       text-decoration: none;
-      padding: 0.5rem 1.15rem;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.92rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
     }
 
     footer {
+      margin-top: 3.5rem;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--hairline);
       text-align: center;
-      color: var(--ink-secondary);
+      color: var(--ink-muted);
       font-size: 0.88rem;
-      margin-top: 3rem;
-      padding: 1.5rem 1rem;
-      border-top: 1px solid var(--border-subtle);
     }
 
-    @media (max-width: 820px) {
-      .hero {
+    @media (max-width: 860px) {
+      .hero-section {
         grid-template-columns: 1fr;
-        text-align: center;
+        gap: 2rem;
+        padding-top: 2rem;
       }
-      .hero-badges, .hero-cta-group, .pickup-row {
-        justify-content: center;
-      }
-      .logo-showcase {
+      .logo-stage {
         order: -1;
       }
-      .logo-frame {
-        max-width: 260px;
+      .logo-frame-outer {
+        max-width: 280px;
       }
-      .checkout-grid {
+      .rolls-list {
         grid-template-columns: 1fr;
+      }
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-nav .nav-link {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- סרגל ניווט עליון -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#" class="brand-mini">
-        <img src="logo.jpg" alt="Roll Eat Logo" onerror="this.style.display='none'" />
-        <div class="brand-mini-text">
-          <strong>Roll Eat</strong>
-          <span>By Israel Edri</span>
+  <div class="announcement-strip">
+    הכנה טרייה במקום לפי הזמנה • <span>איסוף עצמי מרחוב יעקב דורי 8, נאות שמיר, רמלה</span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand-lockup">
+        <img src="logo.jpg" alt="Roll Eat Logo" class="brand-avatar" onerror="this.style.display='none'" />
+        <div class="brand-titles">
+          <span class="main-name" dir="ltr">ROLL EAT</span>
+          <span class="sub-name" dir="ltr">By Israel Edri</span>
         </div>
       </a>
-      <div class="topbar-actions">
-        <a href="tel:0547976416" class="btn-call">📞 <bdi dir="ltr">054-7976416</bdi></a>
-      </div>
+
+      <nav class="header-nav">
+        <a href="#menu" class="nav-link">התפריט</a>
+        <a href="#order" class="nav-link">הזמנה בווטסאפ</a>
+        <a href="tel:0547976416" class="phone-pill"><bdi dir="ltr">054-7976416</bdi></a>
+      </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- אזור פתיחה -->
-    <section class="hero">
+    <!-- Hero -->
+    <section class="hero-section">
       <div>
-        <div class="hero-badges">
-          <span class="badge badge-kosher">✓ מוצרים כשרים</span>
-          <span class="badge badge-fresh">🍣 חומרים טריים ואיכותיים</span>
+        <div class="editorial-kicker">
+          <span class="hanko-stamp">寿司</span>
+          <span class="kicker-text">סושי ביתי מוקפד • רמלה</span>
         </div>
 
-        <h1>
-          סושי ביתי טרי מגולגל במקום
-          <span class="subtitle-en" dir="ltr">Roll Eat — By Israel Edri</span>
+        <h1 class="hero-title">
+          אמנות הסושי, מגולגלת טרי במיוחד בשבילך.
+          <span class="hero-signature" dir="ltr">Roll Eat — By Israel Edri</span>
         </h1>
 
-        <p class="hero-desc">
-          הזמנות סושי בהכנה אישית מחומרי גלם טריים ומוקפדים. בוחרים את הרולים שאוהבים, רואים חישוב אוטומטי ושולחים הזמנה ישירות לוואטסאפ.
+        <p class="hero-lead">
+          כל רול נחתך ומגולגל ברגע ההזמנה מחומרי גלם טריים, איכותיים וכשרים, עם שילובי טעמים מדויקים ורטבים בעבודת יד.
         </p>
 
-        <div class="pickup-card">
-          <div class="pickup-row">
-            <div class="pickup-info">
-              <strong>📍 איסוף עצמי בלבד — שכונת נאות שמיר, רמלה</strong>
-              <span>רחוב יעקב דורי 8, רמלה</span>
-            </div>
-            <div class="nav-links">
-              <a class="nav-pill" href="https://waze.com/ul?q=%D7%99%D7%A2%D7%A7%D7%91%20%D7%93%D7%95%D7%A8%D7%99%208%20%D7%A8%D7%9E%D7%9C%D7%94&navigate=yes" target="_blank" rel="noopener">Waze</a>
-              <a class="nav-pill" href="https://maps.google.com/?q=%D7%99%D7%A2%D7%A7%D7%91+%D7%93%D7%95%D7%A8%D7%99+8+%D7%A8%D7%9E%D7%9C%D7%94" target="_blank" rel="noopener">Maps</a>
-            </div>
+        <div class="pillars-strip">
+          <div class="pillar-item">
+            <span class="pillar-dot"></span>
+            <span>מוצרים כשרים</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-dot red"></span>
+            <span>חומרי גלם טריים ואיכותיים</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-dot"></span>
+            <span>הזמנה ישירה בווטסאפ ללא סליקה</span>
           </div>
         </div>
 
-        <div class="hero-cta-group">
-          <a href="#menu-section" class="btn-primary">לבחירה מהתפריט והזמנה</a>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-editorial-primary">לצפייה בתפריט ובחירת רולים</a>
+          <a href="#order" class="btn-editorial-secondary">לשליחת הזמנה</a>
         </div>
       </div>
 
-      <div class="logo-showcase">
-        <div class="logo-frame">
+      <div class="logo-stage">
+        <div class="logo-frame-outer">
           <img src="logo.jpg" alt="Roll Eat By Israel Edri" />
         </div>
       </div>
     </section>
 
-    <!-- אזור התפריט -->
-    <section id="menu-section">
-      <div class="section-header">
-        <h2>התפריט שלנו</h2>
-        <span class="section-note">* תפריט לדוגמה — יעודכן בקרוב עם התפריט המלא</span>
+    <!-- Location Strip -->
+    <div class="location-banner">
+      <div class="location-details">
+        <strong>איסוף עצמי בלבד — שכונת נאות שמיר, רמלה</strong>
+        <span>כתובת לאיסוף: רחוב יעקב דורי 8, רמלה • תשלום באיסוף בביט, פייבוקס או מזומן</span>
+      </div>
+      <div class="map-actions">
+        <a class="map-btn" href="https://waze.com/ul?q=%D7%99%D7%A2%D7%A7%D7%91%20%D7%93%D7%95%D7%A8%D7%99%208%20%D7%A8%D7%9E%D7%9C%D7%94&navigate=yes" target="_blank" rel="noopener">ניווט ב-Waze</a>
+        <a class="map-btn" href="https://maps.google.com/?q=%D7%99%D7%A2%D7%A7%D7%91+%D7%93%D7%95%D7%A8%D7%99+8+%D7%A8%D7%9E%D7%9C%D7%94" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+      <div class="menu-header-block">
+        <span class="jp-sub" dir="ltr">SIGNATURE MENU</span>
+        <h2>תפריט הרולים</h2>
+        <p>בחרו את הרולים שתרצו להזמין — המחירים יעודכנו בקרוב</p>
       </div>
 
-      <div class="category-tabs" id="category-tabs">
-        <button class="tab-btn active" data-cat="all">הכל</button>
-        <button class="tab-btn" data-cat="specials">ספיישל רול</button>
-        <button class="tab-btn" data-cat="classic">קלאסי / I/O</button>
-        <button class="tab-btn" data-cat="combos">קומבינציות</button>
+      <div class="filter-bar" id="filter-bar">
+        <button type="button" class="filter-tab active" data-filter="all">כל התפריט</button>
+        <button type="button" class="filter-tab" data-filter="raw">נאים</button>
+        <button type="button" class="filter-tab" data-filter="baked-tempura">אפוי | טמפורה</button>
+        <button type="button" class="filter-tab" data-filter="tempura">רול טמפורה</button>
       </div>
 
-      <div class="menu-grid" id="menu-grid"></div>
+      <div id="menu-container"></div>
     </section>
 
-    <!-- אזור סיכום ושליחה לוואטסאפ -->
-    <section id="order-section" class="checkout-box">
-      <div class="section-header" style="margin-top: 0;">
-        <h2>סיכום הזמנה ושליחה לוואטסאפ</h2>
-        <span class="section-note">תשלום באיסוף: ביט / פייבוקס / מזומן</span>
+    <!-- Order & WhatsApp Panel -->
+    <section id="order" class="order-panel">
+      <div class="order-panel-header">
+        <h2>הזמנה ישירה בווטסאפ</h2>
+        <span>איסוף עצמי • ביט / פייבוקס / מזומן</span>
       </div>
 
-      <div class="checkout-grid">
-        <!-- פירוט הסל -->
-        <div>
-          <div class="cart-summary-list" id="cart-summary">
-            <div class="cart-empty">עדיין לא נבחרו מנות מהתפריט למעלה 🍣</div>
+      <div class="order-grid">
+        <div class="summary-box">
+          <div id="cart-items">
+            <div class="summary-empty">עדיין לא נבחרו רולים מהתפריט למעלה.</div>
           </div>
-          <div class="cart-total-bar">
-            <span>סה״כ לתשלום:</span>
-            <span id="total-price"><bdi>0 ₪</bdi></span>
+          <div class="summary-footer">
+            <span>סטטוס הזמנה:</span>
+            <span id="order-summary-total">0 רולים נבחרו</span>
           </div>
         </div>
 
-        <!-- פרטי המזמין -->
         <div>
-          <div class="form-group">
-            <label for="customer-name">שם מלא *</label>
-            <input type="text" id="customer-name" class="form-control" placeholder="לדוגמה: דניאל כהן" />
+          <div class="field-group">
+            <label for="cust-name">שם מלא *</label>
+            <input type="text" id="cust-name" class="input-field" placeholder="לדוגמה: נועה לוי" />
           </div>
 
-          <div class="form-group">
-            <label for="pickup-time">שעת איסוף מבוקשת (יעקב דורי 8, נאות שמיר)</label>
-            <input type="text" id="pickup-time" class="form-control" placeholder="לדוגמה: היום ב-20:30 / בהקדם" />
+          <div class="field-group">
+            <label for="cust-time">שעת איסוף מבוקשת (יעקב דורי 8, נאות שמיר)</label>
+            <input type="text" id="cust-time" class="input-field" placeholder="לדוגמה: היום ב-20:00 / בהקדם" />
           </div>
 
-          <div class="form-group">
-            <label>אמצעי תשלום מועדף</label>
-            <div class="payment-options" id="payment-options">
-              <div class="pay-chip selected" data-pay="ביט (Bit)">ביט</div>
-              <div class="pay-chip" data-pay="פייבוקס (PayBox)">פייבוקס</div>
-              <div class="pay-chip" data-pay="מזומן">מזומן</div>
+          <div class="field-group">
+            <label>אמצעי תשלום מועדף באיסוף</label>
+            <div class="payment-grid" id="payment-grid">
+              <div class="pay-option active" data-method="ביט (Bit)">ביט</div>
+              <div class="pay-option" data-method="פייבוקס (PayBox)">פייבוקס</div>
+              <div class="pay-option" data-method="מזומן">מזומן</div>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="order-notes">הערות למטבח (אלרגיות, רטבים, ללא בצל ירוק וכו׳)</label>
-            <textarea id="order-notes" rows="2" class="form-control" placeholder="כתבו כאן כל בקשה מיוחדת..."></textarea>
+          <div class="field-group">
+            <label for="cust-notes">הערות למטבח (ללא בצל ירוק, רטבים בצד וכו׳)</label>
+            <textarea id="cust-notes" rows="2" class="input-field" placeholder="כתבו כאן כל בקשה מיוחדת..."></textarea>
           </div>
 
-          <button type="button" class="btn-whatsapp" id="send-whatsapp-btn">
-            <span>שליחת הזמנה לוואטסאפ</span>
+          <button type="button" class="btn-wa-submit" id="wa-submit-btn">
+            שליחת הזמנה לוואטסאפ של ישראל
           </button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- סרגל צף לתחתית המסך בנייד -->
-  <div class="floating-bar" id="floating-bar">
-    <div class="floating-inner">
+  <div class="dock-bar" id="dock-bar">
+    <div class="dock-inner">
       <div>
-        <strong id="floating-count">0 פריטים</strong> •
-        <span id="floating-total">0 ₪</span>
+        <strong id="dock-text">0 רולים בהזמנה</strong>
       </div>
-      <a href="#order-section" class="floating-btn">להשלמת הזמנה ←</a>
+      <a href="#order" class="dock-cta">להמשך שליחה בווטסאפ</a>
     </div>
   </div>
 
   <footer>
-    <strong>Roll Eat — By Israel Edri</strong> • יעקב דורי 8, נאות שמיר, רמלה • טלפון להזמנות: <bdi dir="ltr">054-7976416</bdi>
+    <strong dir="ltr">Roll Eat — By Israel Edri</strong> • רחוב יעקב דורי 8, נאות שמיר, רמלה • <bdi dir="ltr">054-7976416</bdi>
   </footer>
 
   <script>
-    // ==========================================
-    // רשימת המנות (כאן נעדכן את התפריט המלא בהמשך)
-    // ==========================================
-    const MENU_ITEMS = [
+    // ========================================================
+    // תפריט הסושי המעודכן (ברגע שתשלח מחירים, נעדכן price: 48 וכו')
+    // ========================================================
+    const CATEGORIES = [
+      { id: 'raw', title: 'נאים' },
+      { id: 'baked-tempura', title: 'אפוי | טמפורה' },
+      { id: 'tempura', title: 'רול טמפורה' }
+    ];
+
+    const MENU_DATA = [
+      // נאים
       {
-        id: 'roll-1',
-        category: 'specials',
-        tag: '8 יח׳',
-        name: 'ספיישל סלמון צרוב (דוגמה)',
-        desc: 'סלמון טרי, אבוקדו ומלפפון במעטפת סלמון צרוב, טריאקי, ספייסי מיונז ושבבי בטטה קריספית.',
-        price: 48
+        id: 'mage-sesame',
+        category: 'raw',
+        name: 'Mage Sesame',
+        ingredients: 'בטטה, גזר, מלפפון, טרטר סלמון, קריספי סלק, ספייסי מיו ועירית.',
+        price: null
       },
       {
-        id: 'roll-2',
-        category: 'specials',
-        tag: '8 יח׳',
-        name: 'קראנץ׳ דניס ואבוקדו (דוגמה)',
-        desc: 'דניס בטמפורה, אבוקדו ועירית בציפוי פנקו פריך, איולי כמהין ושומשום קלוי.',
-        price: 52
+        id: 'chili-roll',
+        category: 'raw',
+        name: 'Chili Roll',
+        ingredients: 'סלמון נא, מלפפון, אבוקדו, בצל ירוק, מעטפת צ׳ילי בטמפורה ואיולי כמהין.',
+        price: null
       },
       {
-        id: 'roll-3',
-        category: 'classic',
-        tag: '8 יח׳',
-        name: 'סלמון אבוקדו קלאסי (דוגמה)',
-        desc: 'סלמון טרי, אבוקדו מובחר ועירית בציפוי שומשום לבן ושחור.',
-        price: 42
+        id: 'midori-roll',
+        category: 'raw',
+        name: 'Midori Roll',
+        ingredients: 'סלמון נא, מלפפון, אבוקדו, צ׳אנק ליים, מעטפת נענע וספייסי מיו.',
+        price: null
+      },
+
+      // אפוי | טמפורה
+      {
+        id: 'aburi-salmon',
+        category: 'baked-tempura',
+        name: 'Aburi Salmon',
+        ingredients: 'מלפפון, בטטה, בצל ירוק, מעטפת סלמון צרוב, איולי יוזו ובצל ירוק.',
+        price: null
       },
       {
-        id: 'roll-4',
-        category: 'classic',
-        tag: '8 יח׳',
-        name: 'רול צמחוני רענן (דוגמה)',
-        desc: 'אבוקדו, מלפפון, גזר ובטטה מאודה במעטפת עירית קצוצה וטריאקי.',
-        price: 36
+        id: 'mag-roll',
+        category: 'baked-tempura',
+        name: 'Mag Roll',
+        ingredients: 'סלמון טמפורה, אבוקדו, בטטה, צ׳יפס בטטה ואיולי כמהין.',
+        price: null
       },
       {
-        id: 'roll-5',
-        category: 'combos',
-        tag: '24 יח׳',
-        name: 'קומבינציית הבית (דוגמה)',
-        desc: '8 יח׳ ספיישל סלמון צרוב, 8 יח׳ סלמון אבוקדו קלאסי ו-8 יח׳ מאקי מלפפון/אבוקדו.',
-        price: 115
+        id: 'sora-roll',
+        category: 'baked-tempura',
+        name: 'Sora Roll',
+        ingredients: 'סלמון טמפורה, בצל ירוק, מעטפת אבוקדו, איולי יוזו, קריספי שאלוט וטריאקי.',
+        price: null
+      },
+
+      // רול טמפורה
+      {
+        id: 'deep-fried-roll',
+        category: 'tempura',
+        name: 'Deep Fried Roll',
+        ingredients: 'סלמון טמפורה, בטטה, מלפפון, ספייסי מיו וקריספי סלק.',
+        price: null
+      },
+      {
+        id: 'veggie-roll',
+        category: 'tempura',
+        name: 'Veggie Roll',
+        ingredients: 'אבוקדו, בטטה, מלפפון, בצל ירוק וטריאקי.',
+        price: null
       }
     ];
 
-    const WHATSAPP_PHONE = '972547976416';
+    const WA_NUMBER = '972547976416';
     const cart = {};
-    let activeCategory = 'all';
-    let selectedPayment = 'ביט (Bit)';
+    let currentFilter = 'all';
+    let paymentMethod = 'ביט (Bit)';
 
-    const menuGrid = document.getElementById('menu-grid');
-    const cartSummary = document.getElementById('cart-summary');
-    const totalPriceEl = document.getElementById('total-price');
-    const floatingBar = document.getElementById('floating-bar');
-    const floatingCount = document.getElementById('floating-count');
-    const floatingTotal = document.getElementById('floating-total');
+    const menuContainer = document.getElementById('menu-container');
+    const cartItemsEl = document.getElementById('cart-items');
+    const orderTotalEl = document.getElementById('order-summary-total');
+    const dockBar = document.getElementById('dock-bar');
+    const dockText = document.getElementById('dock-text');
 
     function renderMenu() {
-      const filtered = activeCategory === 'all'
-        ? MENU_ITEMS
-        : MENU_ITEMS.filter(item => item.category === activeCategory);
+      const visibleCategories = currentFilter === 'all'
+        ? CATEGORIES
+        : CATEGORIES.filter(c => c.id === currentFilter);
 
-      menuGrid.innerHTML = filtered.map(item => {
-        const qty = cart[item.id] || 0;
+      menuContainer.innerHTML = visibleCategories.map(cat => {
+        const items = MENU_DATA.filter(item => item.category === cat.id);
         return `
-          <article class="menu-card ${qty > 0 ? 'in-cart' : ''}">
-            <div>
-              <div class="item-top">
-                <h3 class="item-title">${item.name}</h3>
-                <span class="item-tag">${item.tag}</span>
-              </div>
-              <p class="item-desc">${item.desc}</p>
+          <div class="category-group">
+            <div class="category-heading">
+              <h3>${cat.title}</h3>
             </div>
-            <div class="item-bottom">
-              <span class="item-price"><bdi>${item.price} ₪</bdi></span>
-              <div class="qty-controls">
-                <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)" aria-label="הפחת">−</button>
-                <span class="qty-value">${qty}</span>
-                <button type="button" class="qty-btn add" onclick="updateQty('${item.id}', 1)" aria-label="הוסף">+</button>
-              </div>
+            <div class="rolls-list">
+              ${items.map(item => {
+                const qty = cart[item.id] || 0;
+                const priceMarkup = item.price !== null
+                  ? `<span class="price-tag"><bdi>${item.price} ₪</bdi></span>`
+                  : `<span class="price-status">מחיר יתעדכן בקרוב</span>`;
+
+                return `
+                  <article class="roll-item ${qty > 0 ? 'selected' : ''}">
+                    <div>
+                      <div class="roll-head">
+                        <h4 class="roll-name-en" dir="ltr">${item.name}</h4>
+                        <span class="roll-type-badge">רול</span>
+                      </div>
+                      <p class="roll-ingredients">${item.ingredients}</p>
+                    </div>
+                    <div class="roll-footer">
+                      ${priceMarkup}
+                      <div class="stepper">
+                        <button type="button" class="step-btn" onclick="changeQty('${item.id}', -1)" aria-label="הפחת">−</button>
+                        <span class="step-count">${qty}</span>
+                        <button type="button" class="step-btn plus" onclick="changeQty('${item.id}', 1)" aria-label="הוסף">+</button>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
             </div>
-          </article>
+          </div>
         `;
       }).join('');
     }
 
-    function updateQty(id, delta) {
+    function changeQty(id, delta) {
       const next = (cart[id] || 0) + delta;
       if (next <= 0) {
         delete cart[id];
@@ -918,98 +1159,120 @@
         cart[id] = next;
       }
       renderMenu();
-      renderCart();
+      renderOrder();
     }
 
-    function renderCart() {
+    function renderOrder() {
       const entries = Object.entries(cart);
-      let total = 0;
-      let count = 0;
-
       if (entries.length === 0) {
-        cartSummary.innerHTML = '<div class="cart-empty">עדיין לא נבחרו מנות מהתפריט למעלה 🍣</div>';
-        totalPriceEl.innerHTML = '<bdi>0 ₪</bdi>';
-        floatingBar.classList.remove('visible');
+        cartItemsEl.innerHTML = '<div class="summary-empty">עדיין לא נבחרו רולים מהתפריט למעלה.</div>';
+        orderTotalEl.textContent = '0 רולים נבחרו';
+        dockBar.classList.remove('show');
         return;
       }
 
-      cartSummary.innerHTML = entries.map(([id, qty]) => {
-        const item = MENU_ITEMS.find(m => m.id === id);
-        const lineTotal = item.price * qty;
-        total += lineTotal;
-        count += qty;
-        return `
-          <div class="cart-row">
-            <span><strong>${qty}×</strong> ${item.name}</span>
-            <span><bdi>${lineTotal} ₪</bdi></span>
-          </div>
-        `;
+      let totalRolls = 0;
+      let totalShekels = 0;
+      let hasPrices = true;
+
+      cartItemsEl.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_DATA.find(m => m.id === id);
+        totalRolls += qty;
+        if (item.price !== null) {
+          totalShekels += item.price * qty;
+          return `
+            <div class="summary-line">
+              <span><strong>${qty}×</strong> <span dir="ltr">${item.name}</span></span>
+              <span><bdi>${item.price * qty} ₪</bdi></span>
+            </div>
+          `;
+        } else {
+          hasPrices = false;
+          return `
+            <div class="summary-line">
+              <span><strong>${qty}×</strong> <span dir="ltr">${item.name}</span></span>
+              <span style="color: var(--accent-bamboo); font-size: 0.85rem;">רול</span>
+            </div>
+          `;
+        }
       }).join('');
 
-      totalPriceEl.innerHTML = `<bdi>${total} ₪</bdi>`;
-      floatingCount.textContent = `${count} פריטים`;
-      floatingTotal.textContent = `${total} ₪`;
-      floatingBar.classList.add('visible');
+      if (hasPrices) {
+        orderTotalEl.innerHTML = `<bdi>${totalShekels} ₪</bdi> (${totalRolls} רולים)`;
+        dockText.textContent = `${totalRolls} רולים • ${totalShekels} ₪`;
+      } else {
+        orderTotalEl.textContent = `${totalRolls} רולים נבחרו (המחיר יתואם בווטסאפ)`;
+        dockText.textContent = `${totalRolls} רולים נבחרו`;
+      }
+      dockBar.classList.add('show');
     }
 
-    // מעבר בין קטגוריות
-    document.getElementById('category-tabs').addEventListener('click', (e) => {
-      if (!e.target.classList.contains('tab-btn')) return;
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    // סינון קטגוריות
+    document.getElementById('filter-bar').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-tab')) return;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
       e.target.classList.add('active');
-      activeCategory = e.target.dataset.cat;
+      currentFilter = e.target.dataset.filter;
       renderMenu();
     });
 
     // בחירת אמצעי תשלום
-    document.getElementById('payment-options').addEventListener('click', (e) => {
-      if (!e.target.classList.contains('pay-chip')) return;
-      document.querySelectorAll('.pay-chip').forEach(c => c.classList.remove('selected'));
-      e.target.classList.add('selected');
-      selectedPayment = e.target.dataset.pay;
+    document.getElementById('payment-grid').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('pay-option')) return;
+      document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('active'));
+      e.target.classList.add('active');
+      paymentMethod = e.target.dataset.method;
     });
 
-    // בניית הודעת וואטסאפ ושליחה
-    document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
+    // שליחת הזמנה לוואטסאפ
+    document.getElementById('wa-submit-btn').addEventListener('click', () => {
       const entries = Object.entries(cart);
       if (entries.length === 0) {
-        alert('אנא בחרו לפחות מנה אחת מהתפריט לפני שליחת ההזמנה.');
-        document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+        alert('אנא בחרו לפחות רול אחד מהתפריט לפני שליחת ההזמנה.');
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
         return;
       }
 
-      const name = document.getElementById('customer-name').value.trim();
+      const name = document.getElementById('cust-name').value.trim();
       if (!name) {
-        alert('אנא הזינו שם מלא כדי שנדע על שם מי לרשום את ההזמנה.');
-        document.getElementById('customer-name').focus();
+        alert('אנא הזינו שם מלא להזמנה.');
+        document.getElementById('cust-name').focus();
         return;
       }
 
-      const pickupTime = document.getElementById('pickup-time').value.trim() || 'בהקדם / בתיאום';
-      const notes = document.getElementById('order-notes').value.trim();
+      const pickupTime = document.getElementById('cust-time').value.trim() || 'בהקדם / בתיאום';
+      const notes = document.getElementById('cust-notes').value.trim();
 
-      let total = 0;
+      let totalShekels = 0;
+      let hasAllPrices = true;
+
       const lines = entries.map(([id, qty]) => {
-        const item = MENU_ITEMS.find(m => m.id === id);
-        const lineTotal = item.price * qty;
-        total += lineTotal;
-        return `• ${qty}× ${item.name} — ${lineTotal} ₪`;
+        const item = MENU_DATA.find(m => m.id === id);
+        if (item.price !== null) {
+          totalShekels += item.price * qty;
+          return `• ${qty}× ${item.name} — ${item.price * qty} ₪`;
+        } else {
+          hasAllPrices = false;
+          return `• ${qty}× ${item.name}`;
+        }
       });
 
-      let message = `היי ישראל, אשמח להזמין מ-Roll Eat 🍣\n\n`;
-      message += `*שם המזמין:* ${name}\n`;
-      message += `*אופן קבלה:* איסוף עצמי (יעקב דורי 8, נאות שמיר, רמלה)\n`;
-      message += `*שעת איסוף מבוקשת:* ${pickupTime}\n\n`;
-      message += `*פירוט ההזמנה:*\n${lines.join('\n')}\n\n`;
-      message += `*סה״כ לתשלום:* ${total} ₪\n`;
-      message += `*אמצעי תשלום:* ${selectedPayment}`;
+      let msg = `היי ישראל, אשמח להזמין מ-Roll Eat:\n\n`;
+      msg += `*שם המזמין:* ${name}\n`;
+      msg += `*אופן קבלה:* איסוף עצמי (יעקב דורי 8, נאות שמיר, רמלה)\n`;
+      msg += `*שעת איסוף מבוקשת:* ${pickupTime}\n\n`;
+      msg += `*הזמנה:*\n${lines.join('\n')}\n\n`;
+
+      if (hasAllPrices) {
+        msg += `*סה״כ לתשלום:* ${totalShekels} ₪\n`;
+      }
+      msg += `*אמצעי תשלום באיסוף:* ${paymentMethod}`;
 
       if (notes) {
-        message += `\n*הערות:* ${notes}`;
+        msg += `\n*הערות למטבח:* ${notes}`;
       }
 
-      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
     });
 
     renderMenu();
