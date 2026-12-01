@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Roll Eat — By Israel Edri | סושי שף ביתי בהזמנה אישית</title>
-  <meta name="description" content="Roll Eat — By Israel Edri. סושי טרי מחומרי גלם מובחרים וכשרים בהכנה אישית. איסוף עצמי מרחוב יעקב דורי 8, נאות שמיר, רמלה." />
+  <meta name="description" content="Roll Eat — By Israel Edri. סושי טרי מחומרי גלם מובחרים וכשרים בהכנה אישית. איסוף עצמי מרחוב יעקב דורי 8 או משלוח בשכונת נאות שמיר, רמלה." />
 
   <!-- תגיות שיתוף לוואטסאפ -->
   <meta property="og:title" content="Roll Eat — By Israel Edri | תפריט והזמנות" />
-  <meta property="og:description" content="סושי טרי מגולגל במקום מחומרי גלם כשרים ואיכותיים. איסוף עצמי מנאות שמיר, רמלה." />
+  <meta property="og:description" content="סושי טרי מגולגל במקום מחומרי גלם כשרים ואיכותיים. איסוף עצמי או משלוח בשכונת נאות שמיר, רמלה." />
   <meta property="og:image" content="logo.jpg" />
   <meta property="og:type" content="website" />
 
@@ -19,7 +19,6 @@
 
   <style>
     :root {
-      /* פלטת Omakase & Washi */
       --bg-washi: #F7F3EC;
       --bg-card: #FCFBF8;
       --bg-stone: #EFE9DF;
@@ -58,7 +57,6 @@
     body {
       font-family: var(--font-body);
       background-color: var(--bg-washi);
-      /* מרקם נייר יפני עדין */
       background-image:
         radial-gradient(rgba(155, 120, 68, 0.07) 1px, transparent 0),
         radial-gradient(rgba(23, 22, 20, 0.03) 1px, transparent 0);
@@ -70,7 +68,6 @@
       padding-bottom: 88px;
     }
 
-    /* פס הכרזה עליון כהה */
     .announcement-strip {
       background: var(--ink-sumi);
       color: #EAE3D5;
@@ -86,7 +83,6 @@
       font-weight: 500;
     }
 
-    /* הדר דק ואלגנטי */
     .site-header {
       position: sticky;
       top: 0;
@@ -182,14 +178,13 @@
       border-color: var(--ink-sumi);
     }
 
-    /* מעטפת ראשית */
     .container {
       max-width: 1100px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
 
-    /* Hero בסגנון מגזין / מסעדת שף */
+    /* Hero */
     .hero-section {
       padding: 3rem 0 3.25rem;
       display: grid;
@@ -206,7 +201,6 @@
       margin-bottom: 1.1rem;
     }
 
-    /* חותמת יפנית אדומה Hanko */
     .hanko-stamp {
       display: inline-flex;
       align-items: center;
@@ -254,7 +248,6 @@
       font-weight: 400;
     }
 
-    /* פס יתרונות נקי ללא אייקונים ילדותיים */
     .pillars-strip {
       display: flex;
       flex-wrap: wrap;
@@ -332,7 +325,6 @@
       background: var(--bg-stone);
     }
 
-    /* תצוגת הלוגו במסגרת ארכיטקטונית */
     .logo-stage {
       position: relative;
       display: flex;
@@ -367,7 +359,7 @@
       display: block;
     }
 
-    /* סרגל מיקום ואיסוף עצמי */
+    /* סרגל מיקום ומשלוחים */
     .location-banner {
       margin-top: 2.25rem;
       background: var(--bg-card);
@@ -416,7 +408,7 @@
       color: #fff;
     }
 
-    /* אזור התפריט - עיצוב מסעדת שף */
+    /* אזור התפריט */
     .menu-section {
       padding: 3.5rem 0 2rem;
     }
@@ -450,7 +442,6 @@
       color: var(--ink-muted);
     }
 
-    /* טאבים אלגנטיים */
     .filter-bar {
       display: flex;
       justify-content: center;
@@ -484,7 +475,6 @@
       font-weight: 600;
     }
 
-    /* קטגוריות תפריט */
     .category-group {
       margin-bottom: 2.75rem;
     }
@@ -712,7 +702,7 @@
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
     .field-group {
@@ -743,6 +733,56 @@
       outline: none;
       border-color: var(--ink-sumi);
       background: #fff;
+    }
+
+    /* בורר אופן קבלה (איסוף / משלוח בשכונה) */
+    .fulfillment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .fulfillment-option {
+      padding: 0.7rem 0.65rem;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-washi);
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .fulfillment-option strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .fulfillment-option small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+    }
+
+    .fulfillment-option.active {
+      background: var(--ink-sumi);
+      color: #F7F3EC;
+      border-color: var(--ink-sumi);
+    }
+
+    .fulfillment-option.active small {
+      color: #DFC08E;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .neighborhood-note {
+      font-size: 0.82rem;
+      color: var(--accent-bamboo);
+      margin-top: 0.3rem;
+      font-weight: 500;
     }
 
     .payment-grid {
@@ -788,7 +828,6 @@
       background: var(--wa-color-hover);
     }
 
-    /* סרגל תחתון צף */
     .dock-bar {
       position: fixed;
       bottom: 0;
@@ -860,7 +899,7 @@
 <body>
 
   <div class="announcement-strip">
-    הכנה טרייה במקום לפי הזמנה • <span>איסוף עצמי מרחוב יעקב דורי 8, נאות שמיר, רמלה</span>
+    הכנה טרייה במקום לפי הזמנה • <span>איסוף עצמי מרחוב יעקב דורי 8 או משלוח בשכונת נאות שמיר בלבד</span>
   </div>
 
   <header class="site-header">
@@ -887,7 +926,7 @@
       <div>
         <div class="editorial-kicker">
           <span class="hanko-stamp">寿司</span>
-          <span class="kicker-text">סושי ביתי מוקפד • רמלה</span>
+          <span class="kicker-text">סושי ביתי מוקפד • נאות שמיר, רמלה</span>
         </div>
 
         <h1 class="hero-title">
@@ -910,7 +949,7 @@
           </div>
           <div class="pillar-item">
             <span class="pillar-dot"></span>
-            <span>הזמנה ישירה בווטסאפ ללא סליקה</span>
+            <span>איסוף או משלוח בשכונה</span>
           </div>
         </div>
 
@@ -927,11 +966,11 @@
       </div>
     </section>
 
-    <!-- Location Strip -->
+    <!-- Location & Delivery Strip -->
     <div class="location-banner">
       <div class="location-details">
-        <strong>איסוף עצמי בלבד — שכונת נאות שמיר, רמלה</strong>
-        <span>כתובת לאיסוף: רחוב יעקב דורי 8, רמלה • תשלום באיסוף בביט, פייבוקס או מזומן</span>
+        <strong>איסוף עצמי או משלוח בשכונת נאות שמיר בלבד (רמלה)</strong>
+        <span>נקודת איסוף: רחוב יעקב דורי 8, רמלה • תשלום בביט, פייבוקס או מזומן</span>
       </div>
       <div class="map-actions">
         <a class="map-btn" href="https://waze.com/ul?q=%D7%99%D7%A2%D7%A7%D7%91%20%D7%93%D7%95%D7%A8%D7%99%208%20%D7%A8%D7%9E%D7%9C%D7%94&navigate=yes" target="_blank" rel="noopener">ניווט ב-Waze</a>
@@ -961,7 +1000,7 @@
     <section id="order" class="order-panel">
       <div class="order-panel-header">
         <h2>הזמנה ישירה בווטסאפ</h2>
-        <span>איסוף עצמי • ביט / פייבוקס / מזומן</span>
+        <span>איסוף עצמי / משלוח בשכונה • ביט / פייבוקס / מזומן</span>
       </div>
 
       <div class="order-grid">
@@ -982,12 +1021,32 @@
           </div>
 
           <div class="field-group">
-            <label for="cust-time">שעת איסוף מבוקשת (יעקב דורי 8, נאות שמיר)</label>
+            <label>אופן קבלת ההזמנה</label>
+            <div class="fulfillment-grid" id="fulfillment-grid">
+              <div class="fulfillment-option active" data-mode="pickup">
+                <strong>איסוף עצמי</strong>
+                <small>יעקב דורי 8, נאות שמיר</small>
+              </div>
+              <div class="fulfillment-option" data-mode="delivery">
+                <strong>משלוח בשכונה</strong>
+                <small>נאות שמיר בלבד</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group hidden" id="address-group">
+            <label for="cust-address">כתובת למשלוח בנאות שמיר *</label>
+            <input type="text" id="cust-address" class="input-field" placeholder="רחוב, מספר בית ודירה (נאות שמיר בלבד)" />
+            <div class="neighborhood-note">* המשלוחים זמינים לתושבי שכונת נאות שמיר בלבד</div>
+          </div>
+
+          <div class="field-group">
+            <label for="cust-time" id="time-label">שעת איסוף מבוקשת</label>
             <input type="text" id="cust-time" class="input-field" placeholder="לדוגמה: היום ב-20:00 / בהקדם" />
           </div>
 
           <div class="field-group">
-            <label>אמצעי תשלום מועדף באיסוף</label>
+            <label>אמצעי תשלום מועדף</label>
             <div class="payment-grid" id="payment-grid">
               <div class="pay-option active" data-method="ביט (Bit)">ביט</div>
               <div class="pay-option" data-method="פייבוקס (PayBox)">פייבוקס</div>
@@ -1098,6 +1157,7 @@
     const WA_NUMBER = '972547976416';
     const cart = {};
     let currentFilter = 'all';
+    let fulfillmentMode = 'pickup'; // 'pickup' או 'delivery'
     let paymentMethod = 'ביט (Bit)';
 
     const menuContainer = document.getElementById('menu-container');
@@ -1105,6 +1165,8 @@
     const orderTotalEl = document.getElementById('order-summary-total');
     const dockBar = document.getElementById('dock-bar');
     const dockText = document.getElementById('dock-text');
+    const addressGroup = document.getElementById('address-group');
+    const timeLabel = document.getElementById('time-label');
 
     function renderMenu() {
       const visibleCategories = currentFilter === 'all'
@@ -1216,6 +1278,23 @@
       renderMenu();
     });
 
+    // בחירה בין איסוף עצמי למשלוח בשכונה
+    document.getElementById('fulfillment-grid').addEventListener('click', (e) => {
+      const option = e.target.closest('.fulfillment-option');
+      if (!option) return;
+      document.querySelectorAll('.fulfillment-option').forEach(o => o.classList.remove('active'));
+      option.classList.add('active');
+      fulfillmentMode = option.dataset.mode;
+
+      if (fulfillmentMode === 'delivery') {
+        addressGroup.classList.remove('hidden');
+        timeLabel.textContent = 'שעת משלוח מבוקשת';
+      } else {
+        addressGroup.classList.add('hidden');
+        timeLabel.textContent = 'שעת איסוף מבוקשת';
+      }
+    });
+
     // בחירת אמצעי תשלום
     document.getElementById('payment-grid').addEventListener('click', (e) => {
       if (!e.target.classList.contains('pay-option')) return;
@@ -1240,7 +1319,17 @@
         return;
       }
 
-      const pickupTime = document.getElementById('cust-time').value.trim() || 'בהקדם / בתיאום';
+      let address = '';
+      if (fulfillmentMode === 'delivery') {
+        address = document.getElementById('cust-address').value.trim();
+        if (!address) {
+          alert('אנא הזינו כתובת מלאה למשלוח בשכונת נאות שמיר.');
+          document.getElementById('cust-address').focus();
+          return;
+        }
+      }
+
+      const requestedTime = document.getElementById('cust-time').value.trim() || 'בהקדם / בתיאום';
       const notes = document.getElementById('cust-notes').value.trim();
 
       let totalShekels = 0;
@@ -1259,14 +1348,22 @@
 
       let msg = `היי ישראל, אשמח להזמין מ-Roll Eat:\n\n`;
       msg += `*שם המזמין:* ${name}\n`;
-      msg += `*אופן קבלה:* איסוף עצמי (יעקב דורי 8, נאות שמיר, רמלה)\n`;
-      msg += `*שעת איסוף מבוקשת:* ${pickupTime}\n\n`;
+
+      if (fulfillmentMode === 'delivery') {
+        msg += `*אופן קבלה:* משלוח בשכונת נאות שמיר בלבד\n`;
+        msg += `*כתובת למשלוח:* ${address}\n`;
+        msg += `*שעת משלוח מבוקשת:* ${requestedTime}\n\n`;
+      } else {
+        msg += `*אופן קבלה:* איסוף עצמי (יעקב דורי 8, נאות שמיר, רמלה)\n`;
+        msg += `*שעת איסוף מבוקשת:* ${requestedTime}\n\n`;
+      }
+
       msg += `*הזמנה:*\n${lines.join('\n')}\n\n`;
 
       if (hasAllPrices) {
         msg += `*סה״כ לתשלום:* ${totalShekels} ₪\n`;
       }
-      msg += `*אמצעי תשלום באיסוף:* ${paymentMethod}`;
+      msg += `*אמצעי תשלום:* ${paymentMethod}`;
 
       if (notes) {
         msg += `\n*הערות למטבח:* ${notes}`;
