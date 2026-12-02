@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Roll Eat — By Israel Edri | הזמנות סושי</title>
-  <meta name="description" content="Roll Eat — By Israel Edri. סושי טרי וכשר בהכנה אישית. איסוף עצמי או משלוח שכונתי בנאות שמיר, רמלה." />
+  <meta name="description" content="Roll Eat — By Israel Edri. סושי טרי וכשר בהכנה אישית. איסוף עצמי או משלוח שכונתי ללא עלות בנאות שמיר, רמלה." />
 
   <!-- תצוגה מקדימה לוואטסאפ -->
   <meta property="og:title" content="Roll Eat — By Israel Edri | תפריט והזמנות" />
-  <meta property="og:description" content="סושי טרי מגולגל במקום מחומרי גלם כשרים ואיכותיים. איסוף עצמי או משלוח שכונתי בנאות שמיר, רמלה." />
+  <meta property="og:description" content="סושי טרי מגולגל במקום מחומרי גלם כשרים ואיכותיים. איסוף עצמי או משלוח שכונתי ללא עלות בנאות שמיר, רמלה." />
   <meta property="og:image" content="logo.jpg" />
   <meta property="og:type" content="website" />
 
@@ -63,7 +63,6 @@
       padding-bottom: 90px;
     }
 
-    /* סרגל עליון נקי */
     .topbar {
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
@@ -133,7 +132,6 @@
       color: #fff;
     }
 
-    /* כרטיס פתיחה תמציתי ומזמין */
     .hero-wrap {
       max-width: 1140px;
       margin: 1.25rem auto 0;
@@ -266,7 +264,6 @@
       text-decoration: underline;
     }
 
-    /* סרגל קטגוריות נדבק */
     .cat-bar {
       position: sticky;
       top: 63px;
@@ -306,7 +303,6 @@
       border-color: var(--ink-main);
     }
 
-    /* פריסת עמוד: תפריט + סל הזמנות */
     .main-grid {
       max-width: 1140px;
       margin: 1.5rem auto 0;
@@ -379,6 +375,11 @@
       text-align: right;
     }
 
+    .roll-title.hebrew-dish {
+      font-family: var(--font-he);
+      direction: rtl;
+    }
+
     .roll-tag {
       font-size: 0.75rem;
       font-weight: 700;
@@ -403,15 +404,9 @@
     }
 
     .price-text {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--ink-main);
-    }
-
-    .price-text.pending {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--brand-gold);
     }
 
     .btn-add {
@@ -469,7 +464,6 @@
       font-weight: 800;
     }
 
-    /* סל הזמנות ורטבים */
     .order-sidebar {
       position: sticky;
       top: 125px;
@@ -538,6 +532,10 @@
       display: block;
     }
 
+    .basket-line strong.hebrew-dish {
+      font-family: var(--font-he);
+    }
+
     .basket-line span {
       font-size: 0.78rem;
       color: var(--ink-sub);
@@ -562,7 +560,6 @@
       cursor: pointer;
     }
 
-    /* תיבת בחירת רטבים */
     .sauces-box {
       background: var(--bg-page);
       border: 1px solid var(--border);
@@ -595,7 +592,7 @@
       color: var(--brand-green);
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.15rem 0.55rem;
+      padding: 0.18rem 0.6rem;
       border-radius: 6px;
       margin-top: 0.35rem;
     }
@@ -649,7 +646,6 @@
       justify-content: space-between;
     }
 
-    /* שדות טופס */
     .form-field {
       margin-bottom: 0.75rem;
     }
@@ -735,7 +731,6 @@
       background: var(--wa-green-hover);
     }
 
-    /* סרגל צף לנייד */
     .mobile-dock {
       display: none;
       position: fixed;
@@ -819,7 +814,7 @@
     </div>
   </header>
 
-  <!-- פתיחה תמציתית ובחירת איסוף / משלוח שכונתי -->
+  <!-- פתיחה ובחירת איסוף עצמי / משלוח שכונתי ללא עלות -->
   <section class="hero-wrap">
     <div class="hero-card">
       <img src="logo.jpg" alt="Roll Eat By Israel Edri" class="hero-logo" onerror="this.style.display='none'" />
@@ -836,7 +831,7 @@
         <div class="delivery-strip">
           <div class="mode-switch" id="mode-switch">
             <button type="button" class="mode-btn active" data-mode="pickup">איסוף עצמי</button>
-            <button type="button" class="mode-btn" data-mode="delivery">משלוח שכונתי</button>
+            <button type="button" class="mode-btn" data-mode="delivery">משלוח שכונתי (ללא עלות)</button>
           </div>
 
           <div class="location-line" id="location-line">
@@ -856,6 +851,7 @@
       <a href="#sec-raw" class="cat-link active">נאים</a>
       <a href="#sec-baked-tempura" class="cat-link">אפוי | טמפורה</a>
       <a href="#sec-tempura" class="cat-link">רול טמפורה</a>
+      <a href="#sec-sides" class="cat-link">חמוצים יפנים</a>
     </div>
   </nav>
 
@@ -877,14 +873,14 @@
       <div class="sauces-box">
         <div class="sauces-header">
           <strong>רטבים להזמנה</strong>
-          <small>בכל הזמנה מקבלים אוטומטית ג׳ינג׳ר, וואסאבי + <strong>2 רטבים לבחירה בחינם</strong>. כל רוטב נוסף בתוספת 2 ₪.</small>
-          <span class="included-pill">✓ ג׳ינג׳ר ווואסאבי כלולים אוטומטית</span>
+          <small>כל רול מגיע עם <strong>ג'ינג'ר כבוש ווואסאבי</strong>, ובנוסף ניתן לבחור <strong>2 רטבים נוספים ללא תשלום</strong>. כל רוטב נוסף בתוספת <strong>2 ₪</strong>.</small>
+          <span class="included-pill">✓ ג'ינג'ר כבוש + וואסאבי כלולים בכל רול</span>
         </div>
 
         <div id="sauces-list"></div>
 
         <div class="sauce-status-line">
-          <span id="sauce-free-info">נבחרו 0 מתוך 2 רטבים חינם</span>
+          <span id="sauce-free-info">נבחרו 0 מתוך 2 רטבים ללא תשלום</span>
           <span id="sauce-extra-cost"></span>
         </div>
       </div>
@@ -895,7 +891,7 @@
       </div>
 
       <div class="form-field hidden" id="address-box">
-        <label for="cust-address">כתובת למשלוח שכונתי (נאות שמיר בלבד) *</label>
+        <label for="cust-address">כתובת למשלוח שכונתי בנאות שמיר (ללא עלות) *</label>
         <input type="text" id="cust-address" class="field-input" placeholder="רחוב, מספר בניין ודירה" />
       </div>
 
@@ -919,8 +915,8 @@
       </div>
 
       <div class="total-bar">
-        <span>סיכום:</span>
-        <span id="summary-total">0 רולים</span>
+        <span>סה״כ לתשלום:</span>
+        <span id="summary-total">0 ₪</span>
       </div>
 
       <button type="button" class="wa-submit" id="wa-btn">
@@ -933,7 +929,7 @@
   <a href="#checkout-panel" class="mobile-dock" id="mobile-dock">
     <div>
       <span class="dock-count" id="dock-badge">0</span>
-      <strong id="dock-label">להשלמת הזמנה</strong>
+      <strong id="dock-label">להשלמת הזמנה • 0 ₪</strong>
     </div>
     <span>להמשך ←</span>
   </a>
@@ -944,80 +940,113 @@
 
   <script>
     // ========================================================
-    // תפריט הסושי (ללא ציון 8 יחידות — רשום פשוט "רול")
+    // תפריט מעודכן (1.12) כולל מחירים וקימצ'י
     // ========================================================
     const CATEGORIES = [
       { id: 'raw', title: 'נאים' },
       { id: 'baked-tempura', title: 'אפוי | טמפורה' },
-      { id: 'tempura', title: 'רול טמפורה' }
+      { id: 'tempura', title: 'רול טמפורה' },
+      { id: 'sides', title: 'חמוצים יפנים' }
     ];
 
     const MENU = [
+      // נאים
       {
         id: 'mage-sesame',
         category: 'raw',
         name: 'Mage Sesame',
+        tag: 'רול',
+        isHebrew: false,
         ingredients: 'בטטה, גזר, מלפפון, טרטר סלמון, קריספי סלק, ספייסי מיו ועירית.',
-        price: null
+        price: 52
       },
       {
         id: 'chili-roll',
         category: 'raw',
         name: 'Chili Roll',
+        tag: 'רול',
+        isHebrew: false,
         ingredients: 'סלמון נא, מלפפון, אבוקדו, בצל ירוק, מעטפת צ׳ילי בטמפורה ואיולי כמהין.',
-        price: null
+        price: 52
       },
       {
         id: 'midori-roll',
         category: 'raw',
         name: 'Midori Roll',
+        tag: 'רול',
+        isHebrew: false,
         ingredients: 'סלמון נא, מלפפון, אבוקדו, צ׳אנק ליים, מעטפת נענע וספייסי מיו.',
-        price: null
+        price: 54
       },
+
+      // אפוי | טמפורה
       {
         id: 'aburi-salmon',
         category: 'baked-tempura',
         name: 'Aburi Salmon',
+        tag: 'רול',
+        isHebrew: false,
         ingredients: 'מלפפון, בטטה, בצל ירוק, מעטפת סלמון צרוב, איולי יוזו ובצל ירוק.',
-        price: null
+        price: 46
       },
       {
         id: 'mag-roll',
         category: 'baked-tempura',
         name: 'Mag Roll',
+        tag: 'רול',
+        isHebrew: false,
         ingredients: 'סלמון טמפורה, אבוקדו, בטטה, צ׳יפס בטטה ואיולי כמהין.',
-        price: null
+        price: 49
       },
       {
         id: 'sora-roll',
         category: 'baked-tempura',
         name: 'Sora Roll',
+        tag: 'רול',
+        isHebrew: false,
         ingredients: 'סלמון טמפורה, בצל ירוק, מעטפת אבוקדו, איולי יוזו, קריספי שאלוט וטריאקי.',
-        price: null
+        price: 52
       },
+
+      // רול טמפורה
       {
         id: 'deep-fried-roll',
         category: 'tempura',
         name: 'Deep Fried Roll',
+        tag: 'רול',
+        isHebrew: false,
         ingredients: 'סלמון טמפורה, בטטה, מלפפון, ספייסי מיו וקריספי סלק.',
-        price: null
+        price: 52
       },
       {
         id: 'veggie-roll',
         category: 'tempura',
         name: 'Veggie Roll',
+        tag: 'רול',
+        isHebrew: false,
         ingredients: 'אבוקדו, בטטה, מלפפון, בצל ירוק וטריאקי.',
-        price: null
+        price: 44
+      },
+
+      // חמוצים יפנים
+      {
+        id: 'kimchi',
+        category: 'sides',
+        name: 'קימצ׳י',
+        tag: 'תוספת',
+        isHebrew: true,
+        ingredients: 'חמוצים יפנים מסורתיים.',
+        price: 15
       }
     ];
 
-    // רטבים לבחירה (2 ראשונים חינם, כל נוסף ב-2 ₪)
+    // רטבים לבחירה: 2 ראשונים ללא תשלום, כל רוטב נוסף ב-2 ₪
     const SAUCES = [
       { id: 'soy', name: 'סויה' },
       { id: 'teriyaki', name: 'טריאקי' },
+      { id: 'spicy-mayo', name: 'ספייסי מיו' },
       { id: 'truffle-aioli', name: 'איולי כמהין' },
-      { id: 'yuzu-aioli', name: 'איולי יוזו' },
-      { id: 'spicy-aioli', name: 'איולי ספייסי' }
+      { id: 'yuzu-aioli', name: 'איולי יוזו' }
     ];
 
     const FREE_SAUCE_LIMIT = 2;
@@ -1026,7 +1055,7 @@
 
     const cart = {};
     const sauceCart = {};
-    let mode = 'pickup'; // 'pickup' או 'delivery'
+    let mode = 'pickup'; // 'pickup' או 'delivery' (ללא עלות בשכונה)
     let payment = 'ביט (Bit)';
 
     const menuRoot = document.getElementById('menu-root');
@@ -1048,29 +1077,25 @@
             <div class="rolls-grid">
               ${items.map(item => {
                 const qty = cart[item.id] || 0;
-                const priceMarkup = item.price !== null
-                  ? `<span class="price-text"><bdi>${item.price} ₪</bdi></span>`
-                  : `<span class="price-text pending">מחיר יתעדכן בקרוב</span>`;
-
                 const btnMarkup = qty === 0
-                  ? `<button type="button" class="btn-add" onclick="updateRoll('${item.id}', 1)">+ הוספה</button>`
+                  ? `<button type="button" class="btn-add" onclick="updateItem('${item.id}', 1)">+ הוספה</button>`
                   : `<div class="qty-control">
-                       <button type="button" class="qty-btn" onclick="updateRoll('${item.id}', -1)" aria-label="הפחת">−</button>
+                       <button type="button" class="qty-btn" onclick="updateItem('${item.id}', -1)" aria-label="הפחת">−</button>
                        <span class="qty-val">${qty}</span>
-                       <button type="button" class="qty-btn" onclick="updateRoll('${item.id}', 1)" aria-label="הוסף">+</button>
+                       <button type="button" class="qty-btn" onclick="updateItem('${item.id}', 1)" aria-label="הוסף">+</button>
                      </div>`;
 
                 return `
                   <article class="roll-card ${qty > 0 ? 'active-item' : ''}">
                     <div>
                       <div class="roll-top">
-                        <h3 class="roll-title" dir="ltr">${item.name}</h3>
-                        <span class="roll-tag">רול</span>
+                        <h3 class="roll-title ${item.isHebrew ? 'hebrew-dish' : ''}" dir="${item.isHebrew ? 'rtl' : 'ltr'}">${item.name}</h3>
+                        <span class="roll-tag">${item.tag}</span>
                       </div>
                       <p class="roll-desc">${item.ingredients}</p>
                     </div>
                     <div class="roll-bottom">
-                      ${priceMarkup}
+                      <span class="price-text"><bdi>${item.price} ₪</bdi></span>
                       ${btnMarkup}
                     </div>
                   </article>
@@ -1103,12 +1128,12 @@
       const extraCost = extraCount * EXTRA_SAUCE_PRICE;
 
       document.getElementById('sauce-free-info').textContent =
-        `נבחרו ${freeUsed} מתוך ${FREE_SAUCE_LIMIT} רטבים חינם`;
+        `נבחרו ${freeUsed} מתוך ${FREE_SAUCE_LIMIT} רטבים ללא תשלום`;
       document.getElementById('sauce-extra-cost').textContent =
         extraCount > 0 ? `+${extraCount} נוספים (${extraCost} ₪)` : '';
     }
 
-    function updateRoll(id, delta) {
+    function updateItem(id, delta) {
       const next = (cart[id] || 0) + delta;
       if (next <= 0) {
         delete cart[id];
@@ -1136,57 +1161,46 @@
       const extraSauces = Math.max(0, totalSauces - FREE_SAUCE_LIMIT);
       const extraSauceCost = extraSauces * EXTRA_SAUCE_PRICE;
 
+      let itemsCount = 0;
+      let itemsSum = 0;
+
       if (entries.length === 0) {
         basketList.innerHTML = '<div class="empty-msg">בחרו רולים מהתפריט בלחיצה על <strong>+ הוספה</strong> 🍣</div>';
-        summaryTotalEl.textContent = extraSauceCost > 0 ? `0 רולים (+${extraSauceCost} ₪ רטבים)` : '0 רולים';
-        mobileDock.classList.remove('show');
-        return;
-      }
-
-      let rollCount = 0;
-      let rollsSum = 0;
-      let allPriced = true;
-
-      basketList.innerHTML = entries.map(([id, qty]) => {
-        const item = MENU.find(m => m.id === id);
-        rollCount += qty;
-        let sub = 'רול';
-        if (item.price !== null) {
-          rollsSum += item.price * qty;
-          sub = `${item.price * qty} ₪`;
-        } else {
-          allPriced = false;
-        }
-        return `
-          <div class="basket-line">
-            <div>
-              <strong dir="ltr">${item.name}</strong>
-              <span>${sub}</span>
-            </div>
-            <div class="mini-ctrl">
-              <button type="button" onclick="updateRoll('${id}', -1)">−</button>
-              <span>${qty}</span>
-              <button type="button" onclick="updateRoll('${id}', 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (allPriced) {
-        const grandTotal = rollsSum + extraSauceCost;
-        summaryTotalEl.innerHTML = `<bdi>${grandTotal} ₪</bdi> (${rollCount} רולים)`;
-        dockLabel.textContent = `להזמנה • ${grandTotal} ₪`;
       } else {
-        const extraTxt = extraSauceCost > 0 ? ` + ${extraSauceCost} ₪ רטבים` : '';
-        summaryTotalEl.textContent = `${rollCount} רולים${extraTxt}`;
-        dockLabel.textContent = `להזמנה (${rollCount} רולים)`;
+        basketList.innerHTML = entries.map(([id, qty]) => {
+          const item = MENU.find(m => m.id === id);
+          itemsCount += qty;
+          const lineTotal = item.price * qty;
+          itemsSum += lineTotal;
+
+          return `
+            <div class="basket-line">
+              <div>
+                <strong class="${item.isHebrew ? 'hebrew-dish' : ''}" dir="${item.isHebrew ? 'rtl' : 'ltr'}">${item.name}</strong>
+                <span>${lineTotal} ₪</span>
+              </div>
+              <div class="mini-ctrl">
+                <button type="button" onclick="updateItem('${id}', -1)">−</button>
+                <span>${qty}</span>
+                <button type="button" onclick="updateItem('${id}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
-      dockBadge.textContent = rollCount;
-      mobileDock.classList.add('show');
+      const grandTotal = itemsSum + extraSauceCost;
+      summaryTotalEl.innerHTML = `<bdi>${grandTotal} ₪</bdi>`;
+
+      if (itemsCount > 0 || extraSauceCost > 0) {
+        dockBadge.textContent = itemsCount;
+        dockLabel.textContent = `להשלמת הזמנה • ${grandTotal} ₪`;
+        mobileDock.classList.add('show');
+      } else {
+        mobileDock.classList.remove('show');
+      }
     }
 
-    // איפוס סל
     document.getElementById('reset-btn').addEventListener('click', () => {
       Object.keys(cart).forEach(k => delete cart[k]);
       Object.keys(sauceCart).forEach(k => delete sauceCart[k]);
@@ -1195,7 +1209,6 @@
       renderSummary();
     });
 
-    // בחירת איסוף עצמי / משלוח שכונתי
     document.getElementById('mode-switch').addEventListener('click', (e) => {
       const btn = e.target.closest('.mode-btn');
       if (!btn) return;
@@ -1208,7 +1221,7 @@
       const timeLbl = document.getElementById('time-lbl');
 
       if (mode === 'delivery') {
-        locLine.innerHTML = '<span>🛵 משלוח שכונתי בנאות שמיר בלבד (רמלה)</span>';
+        locLine.innerHTML = '<span>🛵 משלוח שכונתי בנאות שמיר ללא עלות (רמלה)</span>';
         addrBox.classList.remove('hidden');
         timeLbl.textContent = 'שעת משלוח מבוקשת';
       } else {
@@ -1223,7 +1236,6 @@
       }
     });
 
-    // אמצעי תשלום
     document.getElementById('pay-row').addEventListener('click', (e) => {
       if (!e.target.classList.contains('pay-tab')) return;
       document.querySelectorAll('.pay-tab').forEach(p => p.classList.remove('active'));
@@ -1231,7 +1243,6 @@
       payment = e.target.dataset.pay;
     });
 
-    // סימון קטגוריה פעילה
     document.querySelectorAll('.cat-link').forEach(link => {
       link.addEventListener('click', () => {
         document.querySelectorAll('.cat-link').forEach(l => l.classList.remove('active'));
@@ -1239,11 +1250,10 @@
       });
     });
 
-    // שליחת הזמנה לוואטסאפ
     document.getElementById('wa-btn').addEventListener('click', () => {
       const entries = Object.entries(cart);
       if (entries.length === 0) {
-        alert('בחרו לפחות רול אחד מהתפריט לפני שליחת ההזמנה.');
+        alert('בחרו לפחות מנה אחת מהתפריט לפני שליחת ההזמנה.');
         return;
       }
 
@@ -1267,43 +1277,38 @@
       const time = document.getElementById('cust-time').value.trim() || 'בהקדם / בתיאום';
       const notes = document.getElementById('cust-notes').value.trim();
 
-      let rollsSum = 0;
-      let allPriced = true;
-
-      const rollLines = entries.map(([id, qty]) => {
+      let itemsSum = 0;
+      const itemLines = entries.map(([id, qty]) => {
         const item = MENU.find(m => m.id === id);
-        if (item.price !== null) {
-          rollsSum += item.price * qty;
-          return `• ${qty}× ${item.name} — ${item.price * qty} ₪`;
-        } else {
-          allPriced = false;
-          return `• ${qty}× ${item.name}`;
-        }
+        const lineSum = item.price * qty;
+        itemsSum += lineSum;
+        return `• ${qty}× ${item.name} — ${lineSum} ₪`;
       });
 
-      // פירוט רטבים
       const sauceEntries = Object.entries(sauceCart);
       const totalSauces = Object.values(sauceCart).reduce((a, b) => a + b, 0);
       const extraSauces = Math.max(0, totalSauces - FREE_SAUCE_LIMIT);
       const extraSauceCost = extraSauces * EXTRA_SAUCE_PRICE;
 
-      let saucesSummary = 'ג׳ינג׳ר + וואסאבי (כלול)';
+      let saucesSummary = 'ג׳ינג׳ר כבוש + וואסאבי (כלול)';
       if (sauceEntries.length > 0) {
         const chosenList = sauceEntries.map(([id, cnt]) => {
           const s = SAUCES.find(x => x.id === id);
           return `${s.name} (${cnt})`;
         }).join(', ');
-        saucesSummary += ` + ${chosenList}`;
+        saucesSummary += ` + 2 רטבים ללא תשלום / בחירה: ${chosenList}`;
         if (extraSauces > 0) {
-          saucesSummary += ` [כולל ${extraSauces} רטבים בתוספת ${extraSauceCost} ₪]`;
+          saucesSummary += ` [תוספת ${extraSauces} רטבים: ${extraSauceCost} ₪]`;
         }
       }
+
+      const grandTotal = itemsSum + extraSauceCost;
 
       let msg = `היי ישראל, אשמח להזמין מ-Roll Eat:\n\n`;
       msg += `*שם המזמין:* ${name}\n`;
 
       if (mode === 'delivery') {
-        msg += `*אופן קבלה:* משלוח שכונתי (נאות שמיר בלבד)\n`;
+        msg += `*אופן קבלה:* משלוח שכונתי ללא עלות (נאות שמיר)\n`;
         msg += `*כתובת למשלוח:* ${address}\n`;
         msg += `*שעת משלוח מבוקשת:* ${time}\n\n`;
       } else {
@@ -1311,15 +1316,9 @@
         msg += `*שעת איסוף מבוקשת:* ${time}\n\n`;
       }
 
-      msg += `*הזמנה:*\n${rollLines.join('\n')}\n\n`;
+      msg += `*הזמנה:*\n${itemLines.join('\n')}\n\n`;
       msg += `*רטבים:* ${saucesSummary}\n\n`;
-
-      if (allPriced) {
-        msg += `*סה״כ לתשלום:* ${rollsSum + extraSauceCost} ₪\n`;
-      } else if (extraSauceCost > 0) {
-        msg += `*תוספת רטבים:* ${extraSauceCost} ₪ (מחירי רולים בתיאום)\n`;
-      }
-
+      msg += `*סה״כ לתשלום:* ${grandTotal} ₪\n`;
       msg += `*אמצעי תשלום:* ${payment}`;
       if (notes) {
         msg += `\n*הערות למטבח:* ${notes}`;
@@ -1330,6 +1329,7 @@
 
     renderMenu();
     renderSauces();
+    renderSummary();
   </script>
 </body>
 </html>
