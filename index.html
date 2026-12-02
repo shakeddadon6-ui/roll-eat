@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roll Eat — By Israel Edri | הזמנות סושי</title>
+  <title>Roll Eat — By Israel Edri | סושי בוטיק והזמנות</title>
   <meta name="description" content="Roll Eat — By Israel Edri. סושי בוטיק טרי וכשר בהכנה אישית. איסוף עצמי או משלוח שכונתי ללא עלות בנאות שמיר, רמלה." />
 
   <!-- תצוגה מקדימה לוואטסאפ -->
@@ -27,11 +27,11 @@
       --ink-secondary: #5D554C;
       --ink-muted: #8A8075;
       --accent-caramel: #A66E38;
-      --accent-caramel-soft: rgba(166, 110, 56, 0.12);
+      --accent-caramel-soft: rgba(166, 110, 56, 0.14);
       --accent-terracotta: #C84B31;
       --accent-terracotta-hover: #AD3D25;
       --accent-sage: #2F6B43;
-      --accent-sage-soft: rgba(47, 107, 67, 0.11);
+      --accent-sage-soft: rgba(47, 107, 67, 0.12);
       --wa-green: #1E8C49;
       --wa-green-hover: #177039;
       --line-soft: rgba(31, 27, 24, 0.1);
@@ -43,8 +43,8 @@
       --r-sm: 10px;
       --r-md: 16px;
       --r-lg: 22px;
-      --shadow-card: 0 4px 18px rgba(31, 27, 24, 0.045);
-      --shadow-panel: 0 12px 32px rgba(31, 27, 24, 0.07);
+      --shadow-card: 0 4px 18px rgba(31, 27, 24, 0.05);
+      --shadow-panel: 0 12px 32px rgba(31, 27, 24, 0.08);
     }
 
     * {
@@ -101,19 +101,28 @@
       border: 1.5px solid var(--accent-caramel);
     }
 
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: right;
+    }
+
     .brand-meta strong {
       display: block;
       font-family: var(--font-en);
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .brand-meta span {
       display: block;
+      font-family: var(--font-en);
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent-caramel);
+      margin-top: 0.1rem;
     }
 
     .phone-link {
@@ -135,7 +144,7 @@
       color: #fff;
     }
 
-    /* כרטיס פתיחה בסגנון מסך הכניסה */
+    /* באנר פתיחה בוטיקי עם רקע סושי מרוכך והיררכיה ימנית נקייה */
     .intro-wrap {
       max-width: 1180px;
       margin: 1.25rem auto 0;
@@ -143,67 +152,87 @@
     }
 
     .intro-card {
-      background: var(--bg-card);
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(105deg, rgba(255, 253, 249, 0.94) 0%, rgba(251, 247, 240, 0.9) 55%, rgba(243, 236, 226, 0.86) 100%),
+        url("WhatsApp Image 2026-12-02 at 14.09.40 (2).jpeg") center / cover no-repeat;
       border: 1px solid var(--line-warm);
       border-radius: var(--r-lg);
-      padding: 1.5rem;
+      padding: 1.55rem;
       box-shadow: var(--shadow-card);
       display: grid;
-      grid-template-columns: 140px 1fr;
+      grid-template-columns: 136px 1fr;
       gap: 1.5rem;
       align-items: center;
     }
 
     .intro-logo {
-      width: 140px;
-      height: 140px;
+      width: 136px;
+      height: 136px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent-caramel);
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(31, 27, 24, 0.12);
     }
 
     .pills-line {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.65rem;
     }
 
     .pill {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.2rem 0.65rem;
+      padding: 0.22rem 0.68rem;
       border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
     }
 
     .pill-kosher {
-      background: var(--accent-sage-soft);
+      background: rgba(47, 107, 67, 0.14);
       color: var(--accent-sage);
     }
 
     .pill-fresh {
-      background: var(--accent-caramel-soft);
-      color: var(--accent-caramel);
+      background: rgba(166, 110, 56, 0.16);
+      color: #875525;
     }
 
     .pill-pay {
-      background: var(--bg-warm-tint);
+      background: rgba(239, 230, 216, 0.92);
       color: var(--ink-secondary);
     }
 
-    .intro-title {
-      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 0.85rem;
+    /* כותרת מותג מיושרת לימין: Roll Eat ולמטה מימין By Israel Edri */
+    .brand-heading-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: right;
+      margin-bottom: 0.9rem;
     }
 
-    .intro-title small {
+    .intro-title {
       font-family: var(--font-en);
-      font-size: 0.95rem;
+      font-size: clamp(1.8rem, 3.1vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ink-primary);
+      direction: ltr;
+    }
+
+    .owner-subtitle {
+      font-family: var(--font-en);
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--accent-caramel);
-      margin-inline-start: 0.35rem;
+      margin-top: 0.22rem;
+      direction: ltr;
+      text-align: left;
     }
 
     .fulfillment-row {
@@ -226,7 +255,7 @@
       padding: 0.52rem 1.25rem;
       border-radius: 999px;
       border: 1.5px solid var(--line-warm);
-      background: var(--bg-surface);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink-primary);
       font-family: var(--font-he);
       font-size: 0.9rem;
@@ -252,7 +281,10 @@
       gap: 0.55rem;
       font-size: 0.88rem;
       color: var(--ink-secondary);
-      font-weight: 500;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
     }
 
     .nav-map {
@@ -266,7 +298,7 @@
       text-decoration: underline;
     }
 
-    /* סרגל קטגוריות עליון בסגנון התמונה */
+    /* סרגל קטגוריות עליון בסגנון TORO */
     .tabs-strip {
       position: sticky;
       top: 63px;
@@ -300,7 +332,7 @@
     }
 
     .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.6);
       color: var(--ink-primary);
     }
 
@@ -321,17 +353,34 @@
     }
 
     .menu-cat-section {
-      margin-bottom: 2.25rem;
+      margin-bottom: 2.3rem;
       scroll-margin-top: 125px;
     }
 
+    /* כותרת קטגוריה עם פס רקע צילומי מרוכך של רולים */
+    .menu-cat-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--r-md);
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.95rem;
+      border: 1px solid var(--line-warm);
+      background:
+        linear-gradient(90deg, rgba(251, 248, 243, 0.95) 0%, rgba(251, 248, 243, 0.84) 65%, rgba(251, 248, 243, 0.94) 100%),
+        url("WhatsApp Image 2026-12-02 at 14.09.40 (1).jpeg") center / cover no-repeat;
+    }
+
+    .menu-cat-section[data-bg="tempura"] .menu-cat-banner {
+      background:
+        linear-gradient(90deg, rgba(251, 248, 243, 0.95) 0%, rgba(251, 248, 243, 0.84) 65%, rgba(251, 248, 243, 0.94) 100%),
+        url("WhatsApp Image 2026-12-02 at 14.09.40.jpg") center / cover no-repeat;
+    }
+
     .menu-cat-heading {
-      font-size: 1.35rem;
+      position: relative;
+      font-size: 1.32rem;
       font-weight: 800;
       color: var(--ink-primary);
-      padding-bottom: 0.45rem;
-      margin-bottom: 0.95rem;
-      border-bottom: 1.5px solid var(--line-warm);
     }
 
     .items-grid {
@@ -373,7 +422,7 @@
 
     .item-name {
       font-family: var(--font-en);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 800;
       color: var(--ink-primary);
       direction: ltr;
@@ -827,6 +876,13 @@
         height: 112px;
         margin: 0 auto;
       }
+      .brand-heading-stack {
+        align-items: center;
+        text-align: center;
+      }
+      .owner-subtitle {
+        text-align: center;
+      }
       .pills-line,
       .fulfillment-row,
       .mode-pills,
@@ -867,9 +923,10 @@
           <span class="pill pill-pay">ביט • פייבוקס • מזומן</span>
         </div>
 
-        <h1 class="intro-title">
-          Roll Eat <small dir="ltr">By Israel Edri</small>
-        </h1>
+        <div class="brand-heading-stack">
+          <h1 class="intro-title">Roll Eat</h1>
+          <span class="owner-subtitle">By Israel Edri</span>
+        </div>
 
         <div class="fulfillment-row">
           <div class="mode-pills" id="mode-pills">
@@ -988,10 +1045,10 @@
 
   <script>
     const CATEGORIES = [
-      { id: 'raw', title: 'נאים' },
-      { id: 'baked-tempura', title: 'אפוי | טמפורה' },
-      { id: 'tempura', title: 'רול טמפורה' },
-      { id: 'sides', title: 'חמוצים יפנים' }
+      { id: 'raw', title: 'נאים', bgType: 'raw' },
+      { id: 'baked-tempura', title: 'אפוי | טמפורה', bgType: 'raw' },
+      { id: 'tempura', title: 'רול טמפורה', bgType: 'tempura' },
+      { id: 'sides', title: 'חמוצים יפנים', bgType: 'raw' }
     ];
 
     const ITEMS = [
@@ -1101,8 +1158,10 @@
       menuRoot.innerHTML = CATEGORIES.map(cat => {
         const list = ITEMS.filter(i => i.category === cat.id);
         return `
-          <section class="menu-cat-section" id="sec-${cat.id}">
-            <h2 class="menu-cat-heading">${cat.title}</h2>
+          <section class="menu-cat-section" id="sec-${cat.id}" data-bg="${cat.bgType}">
+            <div class="menu-cat-banner">
+              <h2 class="menu-cat-heading">${cat.title}</h2>
+            </div>
             <div class="items-grid">
               ${list.map(item => {
                 const qty = orderCart[item.id] || 0;
