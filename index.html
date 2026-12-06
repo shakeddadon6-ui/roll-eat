@@ -12,39 +12,51 @@
   <meta property="og:image" content="logo.jpg" />
   <meta property="og:type" content="website" />
 
-  <!-- פונטים נקיים בסגנון סושי בוטיק עכשווי -->
+  <!-- פונטים יוקרתיים בסגנון סושי בוטיק -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Heebo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-canvas: #F3ECE2;
-      --bg-surface: #FBF8F3;
-      --bg-card: #FFFFFF;
-      --bg-warm-tint: #EFE6D8;
-      --ink-primary: #1F1B18;
-      --ink-secondary: #5D554C;
-      --ink-muted: #8A8075;
-      --accent-caramel: #A66E38;
-      --accent-caramel-soft: rgba(166, 110, 56, 0.14);
-      --accent-terracotta: #C84B31;
-      --accent-terracotta-hover: #AD3D25;
-      --accent-sage: #2F6B43;
-      --accent-sage-soft: rgba(47, 107, 67, 0.12);
+      --bg-canvas: #EFE7DA;
+      --bg-washi: #FCF8F1;
+      --bg-washi-hover: #FFFDF9;
+      --bg-warm-tint: #E5D9C6;
+      --bg-dark: #181512;
+      --bg-dark-elevated: #221E1A;
+      --bg-dark-input: #2A2520;
+
+      --ink-primary: #1B1815;
+      --ink-secondary: #595046;
+      --ink-muted: #8C8174;
+      --ink-on-dark: #F7F3EC;
+      --ink-on-dark-muted: #B8AEA0;
+
+      --accent-gold: #C68E53;
+      --accent-gold-bright: #DFA86C;
+      --accent-caramel: #98612B;
+      --accent-caramel-soft: rgba(152, 97, 43, 0.12);
+      --accent-terracotta: #C2452D;
+      --accent-sage: #2D6641;
+      --accent-sage-soft: rgba(45, 102, 65, 0.14);
       --wa-green: #1E8C49;
       --wa-green-hover: #177039;
-      --line-soft: rgba(31, 27, 24, 0.1);
-      --line-warm: rgba(166, 110, 56, 0.28);
+
+      --line-soft: rgba(27, 24, 21, 0.09);
+      --line-warm: rgba(152, 97, 43, 0.28);
+      --line-gold: rgba(198, 142, 83, 0.36);
+      --line-gold-subtle: rgba(198, 142, 83, 0.2);
 
       --font-he: 'Heebo', Arial, sans-serif;
       --font-en: 'Plus Jakarta Sans', sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
 
       --r-sm: 10px;
       --r-md: 16px;
       --r-lg: 22px;
-      --shadow-card: 0 4px 18px rgba(31, 27, 24, 0.05);
-      --shadow-panel: 0 12px 32px rgba(31, 27, 24, 0.08);
+      --shadow-card: 0 4px 18px rgba(27, 24, 21, 0.05);
+      --shadow-panel: 0 18px 42px rgba(24, 21, 18, 0.22);
     }
 
     * {
@@ -58,21 +70,37 @@
     }
 
     body {
+      position: relative;
       font-family: var(--font-he);
       background-color: var(--bg-canvas);
       color: var(--ink-primary);
       line-height: 1.65;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
+      overflow-x: hidden;
     }
 
-    /* סרגל עליון נקי */
+    /* טקסטורת רקע רכה של המגש */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("sushi-boutique-1.jpeg") center / cover no-repeat;
+      filter: blur(18px) saturate(1.04);
+      transform: scale(1.08);
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    /* סרגל עליון */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(251, 248, 243, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line-soft);
+      background: rgba(24, 21, 18, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-gold);
+      color: var(--ink-on-dark);
     }
 
     .top-bar-inner {
@@ -88,9 +116,9 @@
     .brand-box {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.8rem;
       text-decoration: none;
-      color: var(--ink-primary);
+      color: var(--ink-on-dark);
     }
 
     .brand-box img {
@@ -98,7 +126,7 @@
       height: 44px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid var(--accent-caramel);
+      border: 1.5px solid var(--accent-gold);
     }
 
     .brand-meta {
@@ -111,184 +139,167 @@
     .brand-meta strong {
       display: block;
       font-family: var(--font-en);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 800;
+      letter-spacing: 0.05em;
       line-height: 1.1;
     }
 
     .brand-meta span {
       display: block;
-      font-family: var(--font-en);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-caramel);
-      margin-top: 0.1rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--accent-gold);
     }
 
     .phone-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.45rem 0.95rem;
+      gap: 0.45rem;
+      padding: 0.46rem 1rem;
       border-radius: 999px;
-      background: var(--bg-warm-tint);
-      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line-gold);
+      color: var(--ink-on-dark);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      transition: 0.15s ease;
+      transition: 0.18s ease;
     }
 
     .phone-link:hover {
-      background: var(--ink-primary);
-      color: #fff;
+      background: var(--accent-gold);
+      color: var(--bg-dark);
     }
 
-    /* באנר פתיחה בוטיקי עם רקע סושי מרוכך והיררכיה ימנית נקייה */
+    /* פתיחה בוטיקית */
     .intro-wrap {
       max-width: 1180px;
-      margin: 1.25rem auto 0;
+      margin: 1.35rem auto 0;
       padding: 0 1.35rem;
     }
 
-    .intro-card {
+    .hero-card {
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(105deg, rgba(255, 253, 249, 0.94) 0%, rgba(251, 247, 240, 0.9) 55%, rgba(243, 236, 226, 0.86) 100%),
-        url("WhatsApp Image 2026-12-02 at 14.09.40 (2).jpeg") center / cover no-repeat;
-      border: 1px solid var(--line-warm);
+        linear-gradient(102deg, rgba(24, 21, 18, 0.94) 0%, rgba(24, 21, 18, 0.82) 54%, rgba(24, 21, 18, 0.36) 100%),
+        url("sushi-boutique-1.jpeg") left center / cover no-repeat;
+      border: 1px solid var(--line-gold);
       border-radius: var(--r-lg);
-      padding: 1.55rem;
-      box-shadow: var(--shadow-card);
+      padding: 2.15rem 1.9rem;
+      box-shadow: 0 18px 42px rgba(24, 21, 18, 0.16);
+      color: var(--ink-on-dark);
       display: grid;
-      grid-template-columns: 136px 1fr;
-      gap: 1.5rem;
+      grid-template-columns: 146px 1fr;
+      gap: 1.8rem;
       align-items: center;
     }
 
-    .intro-logo {
-      width: 136px;
-      height: 136px;
+    .hero-logo {
+      width: 146px;
+      height: 146px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--accent-caramel);
-      background: #fff;
-      box-shadow: 0 6px 18px rgba(31, 27, 24, 0.12);
+      border: 2px solid var(--accent-gold);
+      background: var(--bg-dark);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
     }
 
     .pills-line {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.65rem;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
     }
 
     .pill {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.22rem 0.68rem;
+      padding: 0.24rem 0.75rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(6px);
     }
 
     .pill-kosher {
-      background: rgba(47, 107, 67, 0.14);
-      color: var(--accent-sage);
+      background: rgba(45, 102, 65, 0.36);
+      border: 1px solid rgba(120, 206, 150, 0.38);
+      color: #ADE7C1;
     }
 
     .pill-fresh {
-      background: rgba(166, 110, 56, 0.16);
-      color: #875525;
+      background: rgba(198, 142, 83, 0.22);
+      border: 1px solid var(--line-gold);
+      color: #F3CFA6;
     }
 
     .pill-pay {
-      background: rgba(239, 230, 216, 0.92);
-      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #E7E0D6;
     }
 
-    /* כותרת מותג מיושרת לימין: Roll Eat ולמטה מימין By Israel Edri */
     .brand-heading-stack {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       text-align: right;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.45rem;
     }
 
-    .intro-title {
+    .hero-title {
       font-family: var(--font-en);
-      font-size: clamp(1.8rem, 3.1vw, 2.3rem);
+      font-size: clamp(2rem, 3.5vw, 2.65rem);
       font-weight: 800;
-      line-height: 1.05;
-      color: var(--ink-primary);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
       direction: ltr;
     }
 
     .owner-subtitle {
-      font-family: var(--font-en);
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--accent-caramel);
-      margin-top: 0.22rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-top: 0.15rem;
       direction: ltr;
-      text-align: left;
     }
 
-    .fulfillment-row {
+    .hero-tagline {
+      font-size: 0.95rem;
+      color: rgba(247, 243, 236, 0.88);
+      max-width: 560px;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-location-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--line-soft);
-    }
-
-    .mode-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .mode-pill-btn {
-      padding: 0.52rem 1.25rem;
-      border-radius: 999px;
-      border: 1.5px solid var(--line-warm);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--ink-primary);
-      font-family: var(--font-he);
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .mode-pill-btn:hover {
-      border-color: var(--accent-caramel);
-    }
-
-    .mode-pill-btn.active {
-      background: var(--ink-primary);
-      color: #fff;
-      border-color: var(--ink-primary);
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
     }
 
     .address-bar {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.55rem;
-      font-size: 0.88rem;
-      color: var(--ink-secondary);
+      font-size: 0.86rem;
+      color: #F7F3EC;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.75);
-      padding: 0.25rem 0.65rem;
+      background: rgba(24, 21, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.36rem 0.95rem;
       border-radius: 999px;
     }
 
     .nav-map {
-      color: var(--accent-terracotta);
+      color: var(--accent-gold);
       font-weight: 700;
       text-decoration: none;
       font-size: 0.84rem;
@@ -298,14 +309,200 @@
       text-decoration: underline;
     }
 
-    /* סרגל קטגוריות עליון בסגנון TORO */
+    /* רצועת סיפור השף וערכי בוטיק */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1.05rem;
+      margin-top: 1.05rem;
+    }
+
+    .chef-story-card {
+      background: var(--bg-washi);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--r-lg);
+      padding: 1.5rem 1.7rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .chef-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-caramel);
+      background: var(--accent-caramel-soft);
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .chef-story-title {
+      font-size: 1.26rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .chef-story-text p {
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      margin-bottom: 0.55rem;
+    }
+
+    .chef-story-text p:last-child {
+      margin-bottom: 0;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .boutique-highlights {
+      background: var(--bg-washi);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--r-lg);
+      padding: 1.5rem 1.45rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .highlight-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .highlight-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-caramel-soft);
+      color: var(--accent-caramel);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.02rem;
+      flex-shrink: 0;
+    }
+
+    .highlight-row strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+    }
+
+    .highlight-row span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* גלריית המטבח */
+    .kitchen-showcase {
+      margin-top: 1.15rem;
+      background: var(--bg-washi);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--r-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .showcase-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .showcase-head h3 {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .showcase-head span {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.95rem;
+    }
+
+    .showcase-card {
+      position: relative;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--line-warm);
+      cursor: zoom-in;
+      background: var(--bg-dark);
+    }
+
+    .showcase-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .showcase-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .showcase-caption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 1.4rem 0.85rem 0.65rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(24, 21, 18, 0.86) 100%);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* חלון הגדלת תמונה */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 16, 14, 0.92);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: var(--r-md);
+      border: 1.5px solid var(--line-gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* סרגל קטגוריות עליון */
     .tabs-strip {
       position: sticky;
       top: 63px;
       z-index: 40;
-      background: var(--bg-warm-tint);
+      background: rgba(229, 217, 198, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line-warm);
-      margin-top: 1.15rem;
+      margin-top: 1.2rem;
     }
 
     .tabs-strip-inner {
@@ -313,13 +510,20 @@
       margin: 0 auto;
       padding: 0.65rem 1.35rem;
       display: flex;
-      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
       overflow-x: auto;
     }
 
+    .tabs-links {
+      display: flex;
+      gap: 0.45rem;
+    }
+
     .tab-btn {
-      padding: 0.44rem 1.1rem;
-      border-radius: 8px;
+      padding: 0.45rem 1.15rem;
+      border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--ink-secondary);
@@ -332,97 +536,139 @@
     }
 
     .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.65);
       color: var(--ink-primary);
     }
 
     .tab-btn.active {
-      background: var(--accent-caramel);
+      background: var(--bg-dark);
       color: #fff;
     }
 
-    /* פריסה דו-טורית: תפריט + סל הזמנות ורטבים */
+    .roll-size-note {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-caramel);
+      white-space: nowrap;
+    }
+
+    /* פריסה דו-טורית */
     .layout-grid {
       max-width: 1180px;
-      margin: 1.5rem auto 0;
+      margin: 1.65rem auto 0;
       padding: 0 1.35rem;
       display: grid;
-      grid-template-columns: 1fr 405px;
-      gap: 1.75rem;
+      grid-template-columns: 1fr 415px;
+      gap: 1.8rem;
       align-items: start;
     }
 
     .menu-cat-section {
-      margin-bottom: 2.3rem;
-      scroll-margin-top: 125px;
+      margin-bottom: 2.35rem;
+      scroll-margin-top: 128px;
     }
 
-    /* כותרת קטגוריה עם פס רקע צילומי מרוכך של רולים */
     .menu-cat-banner {
       position: relative;
       overflow: hidden;
       border-radius: var(--r-md);
-      padding: 0.7rem 1rem;
-      margin-bottom: 0.95rem;
-      border: 1px solid var(--line-warm);
+      padding: 0.88rem 1.2rem;
+      margin-bottom: 1.05rem;
+      border: 1px solid var(--line-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       background:
-        linear-gradient(90deg, rgba(251, 248, 243, 0.95) 0%, rgba(251, 248, 243, 0.84) 65%, rgba(251, 248, 243, 0.94) 100%),
-        url("WhatsApp Image 2026-12-02 at 14.09.40 (1).jpeg") center / cover no-repeat;
-    }
-
-    .menu-cat-section[data-bg="tempura"] .menu-cat-banner {
-      background:
-        linear-gradient(90deg, rgba(251, 248, 243, 0.95) 0%, rgba(251, 248, 243, 0.84) 65%, rgba(251, 248, 243, 0.94) 100%),
-        url("WhatsApp Image 2026-12-02 at 14.09.40.jpg") center / cover no-repeat;
+        linear-gradient(95deg, rgba(24, 21, 18, 0.93) 0%, rgba(24, 21, 18, 0.84) 58%, rgba(24, 21, 18, 0.55) 100%),
+        url("sushi-boutique-1.jpeg") center / cover no-repeat;
+      color: var(--ink-on-dark);
     }
 
     .menu-cat-heading {
-      position: relative;
-      font-size: 1.32rem;
+      font-size: 1.26rem;
       font-weight: 800;
-      color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .menu-cat-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-gold);
     }
 
     .items-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.95rem;
+      gap: 1rem;
     }
 
+    /* כרטיסיות תפריט בסגנון נייר וואשי ומסגרת כפולה (Omakase Menu Card) */
     .item-card {
-      background: var(--bg-card);
-      border: 1px solid var(--line-soft);
+      position: relative;
+      background: linear-gradient(165deg, var(--bg-washi) 0%, #F7F1E6 100%);
+      border: 1px solid var(--line-warm);
       border-radius: var(--r-md);
-      padding: 1.1rem 1.15rem;
+      padding: 1.25rem 1.28rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.95rem;
       box-shadow: var(--shadow-card);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    /* מסגרת פנימית עדינה של תפריט בוטיק */
+    .item-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 11px;
+      border: 1px solid rgba(198, 142, 83, 0.16);
+      pointer-events: none;
+      transition: border-color 0.2s ease;
     }
 
     .item-card:hover {
-      border-color: var(--accent-caramel);
-      box-shadow: var(--shadow-panel);
+      transform: translateY(-2px);
+      background: var(--bg-washi-hover);
+      border-color: var(--accent-gold);
+      box-shadow: 0 10px 26px rgba(24, 21, 18, 0.08);
+    }
+
+    .item-card:hover::after {
+      border-color: rgba(198, 142, 83, 0.35);
     }
 
     .item-card.selected {
-      border: 1.5px solid var(--accent-terracotta);
-      background: #FFFDFB;
+      border: 1.5px solid var(--accent-gold);
+      background: linear-gradient(165deg, #FFFDF8 0%, #FBF3E4 100%);
+      box-shadow: 0 8px 24px rgba(198, 142, 83, 0.16);
     }
 
-    .item-top {
+    .item-card.selected::after {
+      border-color: rgba(198, 142, 83, 0.42);
+    }
+
+    .item-header-row {
       display: flex;
-      align-items: flex-start;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.3rem;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .item-index {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-caramel);
+      opacity: 0.85;
     }
 
     .item-name {
       font-family: var(--font-en);
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--ink-primary);
       direction: ltr;
@@ -437,62 +683,66 @@
     .item-desc {
       font-size: 0.88rem;
       color: var(--ink-secondary);
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
     .item-bottom {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--line-soft);
+      padding-top: 0.78rem;
+      border-top: 1px dashed rgba(152, 97, 43, 0.25);
     }
 
     .item-price {
-      font-size: 1.02rem;
+      font-family: var(--font-en);
+      font-size: 1.06rem;
       font-weight: 800;
       color: var(--ink-primary);
+      letter-spacing: -0.01em;
     }
 
     .add-square-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid var(--line-warm);
-      background: var(--bg-surface);
-      color: var(--ink-primary);
-      font-size: 1.2rem;
-      font-weight: 700;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--accent-gold);
+      background: var(--bg-dark);
+      color: var(--accent-gold-bright);
+      font-size: 1.25rem;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: 0.15s ease;
+      transition: 0.16s ease;
     }
 
     .add-square-btn:hover {
-      background: var(--accent-terracotta);
-      border-color: var(--accent-terracotta);
-      color: #fff;
+      background: var(--accent-gold);
+      color: var(--bg-dark);
     }
 
     .qty-stepper {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: var(--accent-terracotta);
-      color: #fff;
-      border-radius: 9px;
-      padding: 0.18rem 0.3rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--accent-gold);
+      color: var(--ink-on-dark);
+      border-radius: 10px;
+      padding: 0.2rem 0.34rem;
     }
 
     .qty-stepper button {
       width: 26px;
       height: 26px;
-      border-radius: 6px;
+      border-radius: 7px;
       border: none;
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
+      background: rgba(198, 142, 83, 0.22);
+      color: var(--accent-gold-bright);
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
@@ -501,47 +751,107 @@
       justify-content: center;
     }
 
+    .qty-stepper button:hover {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+    }
+
     .qty-stepper span {
       min-width: 18px;
       text-align: center;
       font-size: 0.9rem;
       font-weight: 800;
+      color: #FFFFFF;
     }
 
-    /* פאנל הזמנה ורטבים */
-    .order-aside {
-      position: sticky;
-      top: 125px;
-      background: var(--bg-card);
+    /* שאלות נפוצות */
+    .faq-section {
+      margin-top: 1.5rem;
+      background: var(--bg-washi);
       border: 1px solid var(--line-warm);
       border-radius: var(--r-lg);
-      padding: 1.35rem;
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .faq-section h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line-soft);
+      padding: 0.65rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--ink-primary);
+    }
+
+    .faq-item p {
+      margin-top: 0.4rem;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+    }
+
+    /* פאנל הזמנה כהה בסגנון קופסת בנטו יוקרתית (Lacquer Bento Box) */
+    .order-aside {
+      position: sticky;
+      top: 128px;
+      background: linear-gradient(175deg, #1E1A16 0%, #161310 100%);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--r-lg);
+      padding: 1.45rem;
       box-shadow: var(--shadow-panel);
+      color: var(--ink-on-dark);
     }
 
     .aside-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 0.8rem;
-      border-bottom: 1px solid var(--line-soft);
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--line-gold-subtle);
       margin-bottom: 1rem;
     }
 
+    .aside-header-title span {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--accent-gold);
+      line-height: 1.1;
+    }
+
     .aside-header h3 {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
+      color: #FFFFFF;
     }
 
     .clear-action {
       background: none;
       border: none;
-      color: var(--ink-muted);
+      color: var(--ink-on-dark-muted);
       font-family: var(--font-he);
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
+    }
+
+    .clear-action:hover {
+      color: var(--accent-gold);
     }
 
     .cart-list {
@@ -553,19 +863,23 @@
     .cart-empty {
       text-align: center;
       padding: 1.25rem 0.75rem;
-      background: var(--bg-surface);
-      border: 1px dashed var(--line-warm);
+      background: var(--bg-dark-elevated);
+      border: 1px dashed var(--line-gold);
       border-radius: var(--r-sm);
-      color: var(--ink-secondary);
+      color: var(--ink-on-dark-muted);
       font-size: 0.88rem;
+    }
+
+    .cart-empty strong {
+      color: var(--accent-gold-bright);
     }
 
     .cart-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.5rem 0;
-      border-bottom: 1px solid var(--line-soft);
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 0.9rem;
     }
 
@@ -575,8 +889,9 @@
 
     .cart-row strong {
       font-family: var(--font-en);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       display: block;
+      color: #FFFFFF;
     }
 
     .cart-row strong.he-title {
@@ -585,43 +900,47 @@
 
     .cart-row span {
       font-size: 0.78rem;
-      color: var(--ink-secondary);
+      color: var(--accent-gold);
     }
 
     .mini-qty-box {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      background: var(--bg-warm-tint);
+      background: var(--bg-dark-input);
+      border: 1px solid var(--line-gold-subtle);
       padding: 0.15rem 0.35rem;
       border-radius: 7px;
+      color: #FFFFFF;
     }
 
     .mini-qty-box button {
       width: 22px;
       height: 22px;
       border: none;
-      background: #fff;
+      background: rgba(198, 142, 83, 0.22);
+      color: var(--accent-gold-bright);
       border-radius: 5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* בלוק רטבים מסודר, נעים וברור */
+    /* בלוק רטבים כהה ויוקרתי */
     .sauces-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--line-warm);
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--line-gold-subtle);
       border-radius: var(--r-md);
       padding: 0.95rem;
       margin-bottom: 1rem;
     }
 
     .included-note {
-      background: var(--accent-sage-soft);
-      color: var(--accent-sage);
+      background: rgba(45, 102, 65, 0.28);
+      border: 1px solid rgba(120, 206, 150, 0.3);
+      color: #ADE7C1;
       border-radius: 8px;
-      padding: 0.5rem 0.7rem;
-      font-size: 0.82rem;
+      padding: 0.48rem 0.7rem;
+      font-size: 0.81rem;
       font-weight: 700;
       margin-bottom: 0.85rem;
     }
@@ -630,35 +949,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
 
     .sauce-label-row strong {
       font-size: 0.88rem;
-      color: var(--ink-primary);
+      color: #FFFFFF;
     }
 
     .quota-pill {
       font-size: 0.75rem;
       font-weight: 800;
-      padding: 0.15rem 0.55rem;
+      padding: 0.16rem 0.58rem;
       border-radius: 999px;
-      background: var(--accent-caramel-soft);
-      color: var(--accent-caramel);
+      background: rgba(198, 142, 83, 0.2);
+      border: 1px solid var(--line-gold);
+      color: var(--accent-gold-bright);
     }
 
     .free-chips-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.42rem;
       margin-bottom: 0.85rem;
     }
 
     .free-chip {
-      border: 1px solid var(--line-warm);
-      background: #fff;
-      color: var(--ink-primary);
-      padding: 0.35rem 0.72rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-dark-input);
+      color: var(--ink-on-dark);
+      padding: 0.35rem 0.75rem;
       border-radius: 999px;
       font-family: var(--font-he);
       font-size: 0.82rem;
@@ -667,46 +987,52 @@
       transition: 0.15s ease;
     }
 
+    .free-chip:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+    }
+
     .free-chip.active {
-      background: var(--accent-sage);
-      border-color: var(--accent-sage);
-      color: #fff;
-      font-weight: 700;
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: var(--bg-dark);
+      font-weight: 800;
     }
 
     .free-chip.locked {
-      opacity: 0.45;
+      opacity: 0.38;
       cursor: not-allowed;
     }
 
     .paid-sauces-area {
       padding-top: 0.7rem;
-      border-top: 1px dashed var(--line-warm);
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
     }
 
     .paid-sauces-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.42rem;
     }
 
     .paid-sauces-title strong {
       font-size: 0.86rem;
+      color: #FFFFFF;
     }
 
     .paid-sauces-title span {
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent-terracotta);
+      color: var(--accent-gold);
     }
 
     .paid-sauce-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.3rem 0;
+      padding: 0.32rem 0;
       font-size: 0.85rem;
+      color: var(--ink-on-dark);
     }
 
     .paid-ctrl {
@@ -719,8 +1045,9 @@
       width: 24px;
       height: 24px;
       border-radius: 6px;
-      border: 1px solid var(--line-warm);
-      background: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-dark-input);
+      color: #FFFFFF;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -729,38 +1056,104 @@
     }
 
     .paid-ctrl button.plus {
-      background: var(--ink-primary);
-      color: #fff;
-      border-color: var(--ink-primary);
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      border-color: var(--accent-gold);
     }
 
-    /* שדות טופס */
+    /* בחירת אופן קבלה בתוך ההזמנה */
+    .fulfillment-switch {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 0.45rem;
+      background: var(--bg-dark-elevated);
+      padding: 0.3rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line-gold-subtle);
+    }
+
+    .mode-pill-btn {
+      padding: 0.56rem 0.5rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ink-on-dark-muted);
+      font-family: var(--font-he);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.16s ease;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .mode-pill-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .mode-pill-btn.active {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      font-weight: 800;
+    }
+
+    .pickup-hint {
+      margin-top: 0.42rem;
+      font-size: 0.8rem;
+      color: var(--ink-on-dark-muted);
+      background: var(--bg-dark-elevated);
+      padding: 0.44rem 0.68rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .pickup-hint a {
+      color: var(--accent-gold-bright);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .pickup-hint a:hover {
+      text-decoration: underline;
+    }
+
+    /* שדות טופס בפאנל הכהה */
     .input-group {
-      margin-bottom: 0.72rem;
+      margin-bottom: 0.78rem;
     }
 
     .input-group label {
       display: block;
       font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 0.25rem;
+      color: var(--ink-on-dark);
+      margin-bottom: 0.28rem;
     }
 
     .form-control {
       width: 100%;
-      padding: 0.58rem 0.8rem;
+      padding: 0.6rem 0.82rem;
       border-radius: var(--r-sm);
-      border: 1px solid var(--line-soft);
-      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg-dark-input);
       font-family: var(--font-he);
       font-size: 0.92rem;
-      color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .form-control::placeholder {
+      color: var(--ink-muted);
     }
 
     .form-control:focus {
       outline: none;
-      border-color: var(--accent-caramel);
-      background: #fff;
+      border-color: var(--accent-gold);
+      background: #302A24;
     }
 
     .hidden {
@@ -770,40 +1163,50 @@
     .pay-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.4rem;
+      gap: 0.42rem;
     }
 
     .pay-choice {
-      padding: 0.46rem 0.3rem;
-      border: 1px solid var(--line-soft);
+      padding: 0.48rem 0.3rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 8px;
-      background: var(--bg-surface);
+      background: var(--bg-dark-input);
+      color: var(--ink-on-dark);
       font-family: var(--font-he);
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.15s ease;
     }
 
     .pay-choice.active {
-      background: var(--ink-primary);
-      color: #fff;
-      border-color: var(--ink-primary);
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      border-color: var(--accent-gold);
+      font-weight: 800;
     }
 
     .summary-total-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.75rem 0;
-      margin-top: 0.4rem;
-      border-top: 1.5px solid var(--ink-primary);
+      padding: 0.8rem 0;
+      margin-top: 0.45rem;
+      border-top: 1px solid var(--line-gold);
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1.08rem;
+      color: #FFFFFF;
+    }
+
+    .summary-total-row span:last-child {
+      color: var(--accent-gold-bright);
+      font-family: var(--font-en);
+      font-size: 1.2rem;
     }
 
     .wa-send-btn {
       width: 100%;
-      padding: 0.88rem 1rem;
+      padding: 0.95rem 1rem;
       border: none;
       border-radius: var(--r-sm);
       background: var(--wa-green);
@@ -812,6 +1215,7 @@
       font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 6px 20px rgba(30, 140, 73, 0.35);
       transition: 0.15s ease;
     }
 
@@ -824,9 +1228,10 @@
       position: fixed;
       bottom: 14px;
       inset-inline: 14px;
-      background: var(--ink-primary);
+      background: var(--bg-dark);
+      border: 1px solid var(--line-gold);
       color: #fff;
-      padding: 0.8rem 1.15rem;
+      padding: 0.82rem 1.15rem;
       border-radius: 14px;
       box-shadow: var(--shadow-panel);
       z-index: 60;
@@ -836,7 +1241,8 @@
     }
 
     .mobile-bar-badge {
-      background: var(--accent-terracotta);
+      background: var(--accent-gold);
+      color: var(--bg-dark);
       padding: 0.2rem 0.6rem;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -847,15 +1253,16 @@
     footer {
       max-width: 1180px;
       margin: 3rem auto 0;
-      padding: 1.5rem 1.35rem;
+      padding: 1.6rem 1.35rem;
       border-top: 1px solid var(--line-soft);
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--ink-secondary);
     }
 
-    @media (max-width: 960px) {
-      .layout-grid {
+    @media (max-width: 980px) {
+      .layout-grid,
+      .story-grid {
         grid-template-columns: 1fr;
       }
       .order-aside {
@@ -867,30 +1274,33 @@
     }
 
     @media (max-width: 650px) {
-      .intro-card {
+      .hero-card {
         grid-template-columns: 1fr;
         text-align: center;
+        padding: 1.65rem 1.25rem;
       }
-      .intro-logo {
-        width: 112px;
-        height: 112px;
+      .hero-logo {
+        width: 116px;
+        height: 116px;
         margin: 0 auto;
       }
       .brand-heading-stack {
         align-items: center;
         text-align: center;
       }
-      .owner-subtitle {
-        text-align: center;
-      }
       .pills-line,
-      .fulfillment-row,
-      .mode-pills,
+      .hero-location-row,
       .address-bar {
         justify-content: center;
       }
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
       .items-grid {
         grid-template-columns: 1fr;
+      }
+      .roll-size-note {
+        display: none;
       }
     }
   </style>
@@ -911,30 +1321,29 @@
     </div>
   </header>
 
-  <!-- פתיחה ובחירת איסוף עצמי / משלוח שכונתי ללא עלות -->
+  <!-- פתיחה יוקרתית + סיפור השף + תמונות מהמטבח -->
   <section class="intro-wrap">
-    <div class="intro-card">
-      <img src="logo.jpg" alt="Roll Eat By Israel Edri" class="intro-logo" onerror="this.style.display='none'" />
+    <div class="hero-card">
+      <img src="logo.jpg" alt="Roll Eat By Israel Edri" class="hero-logo" onerror="this.style.display='none'" />
 
       <div>
         <div class="pills-line">
-          <span class="pill pill-kosher">✓ מוצרים כשרים</span>
-          <span class="pill pill-fresh">🍣 הכנה טרייה במקום</span>
+          <span class="pill pill-kosher">✓ חומרי גלם כשרים</span>
+          <span class="pill pill-fresh">🍣 גלגול טרי לפי הזמנה</span>
           <span class="pill pill-pay">ביט • פייבוקס • מזומן</span>
         </div>
 
         <div class="brand-heading-stack">
-          <h1 class="intro-title">Roll Eat</h1>
+          <h1 class="hero-title">Roll Eat</h1>
           <span class="owner-subtitle">By Israel Edri</span>
         </div>
 
-        <div class="fulfillment-row">
-          <div class="mode-pills" id="mode-pills">
-            <button type="button" class="mode-pill-btn active" data-mode="pickup">איסוף עצמי</button>
-            <button type="button" class="mode-pill-btn" data-mode="delivery">משלוח שכונתי (ללא עלות)</button>
-          </div>
+        <p class="hero-tagline">
+          סושייה בוטיקית ואישית בנאות שמיר — שילובי טעמים מדויקים, דגים טריים ורטבים בעבודת יד.
+        </p>
 
-          <div class="address-bar" id="address-bar">
+        <div class="hero-location-row">
+          <div class="address-bar">
             <span>📍 יעקב דורי 8, נאות שמיר, רמלה</span>
             <a class="nav-map" href="https://waze.com/ul?q=%D7%99%D7%A2%D7%A7%D7%91%20%D7%93%D7%95%D7%A8%D7%99%208%20%D7%A8%D7%9E%D7%9C%D7%94&navigate=yes" target="_blank" rel="noopener">Waze</a>
             <span>•</span>
@@ -943,25 +1352,108 @@
         </div>
       </div>
     </div>
+
+    <div class="story-grid">
+      <div class="chef-story-card">
+        <div class="chef-story-text">
+          <span class="chef-badge">הסיפור שמאחורי הרולים</span>
+          <h2 class="chef-story-title">נעים להכיר, אני ישראל אדרי</h2>
+          <p>שף עם למעלה מ־20 שנות ניסיון בעולם הקולינריה, שחי ונושם מטבחים, אוכל ואהבה לחומרי גלם.</p>
+          <p>אחרי שנים רבות במסעדנות הגבוהה, בארץ ובחו״ל, החלטתי לקחת את כל הניסיון, הידע והתשוקה שצברתי וליצור משהו משלי – סושייה קטנה, בוטיקית ואישית, שבה כל פרט מקבל את תשומת הלב שמגיעה לו.</p>
+          <p>אני מאמין באוכל טוב, בחומרי גלם איכותיים ובעיקר שאין מקום לפשרות כשמדובר בטריות, באיכות ובטעם.</p>
+          <p>מבחינתי, כל רול הוא הרבה מעבר לסושי – הוא מחשבה, דיוק ואהבה לאוכל.</p>
+        </div>
+      </div>
+
+      <div class="boutique-highlights">
+        <div class="highlight-row">
+          <div class="highlight-icon">🔪</div>
+          <div>
+            <strong>הכנה במקום מרגע ההזמנה</strong>
+            <span>שום רול לא מחכה מוכן מראש — חיתוך, אידוי וגלגול טריים לכל לקוח.</span>
+          </div>
+        </div>
+        <div class="highlight-row">
+          <div class="highlight-icon">🌿</div>
+          <div>
+            <strong>חומרי גלם כשרים ומובחרים</strong>
+            <span>אורז יפני מתובל בדיוק, אבוקדו בשל, ורטבים כמו איולי כמהין ויוזו.</span>
+          </div>
+        </div>
+        <div class="highlight-row">
+          <div class="highlight-icon">🛵</div>
+          <div>
+            <strong>שירות אישי בשכונה</strong>
+            <span>איסוף עצמי מיעקב דורי 8 או משלוח שכונתי בנאות שמיר ללא עלות.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- גלריית המטבח -->
+    <div class="kitchen-showcase">
+      <div class="showcase-head">
+        <h3>הצצה לרולים מהמטבח</h3>
+        <span>לחצו על תמונה להגדלה</span>
+      </div>
+      <div class="showcase-grid">
+        <div class="showcase-card" onclick="openLightbox('sushi-boutique-2.jpeg')">
+          <img src="sushi-boutique-2.jpeg" alt="רול סושי עם קריספי סלק" loading="lazy" />
+          <div class="showcase-caption">קריספי סלק וזילוף איולי</div>
+        </div>
+        <div class="showcase-card" onclick="openLightbox('sushi-boutique-3.jpeg')">
+          <img src="sushi-boutique-3.jpeg" alt="רול סושי עם קריספי שאלוט וספייסי מיו" loading="lazy" />
+          <div class="showcase-caption">קריספי שאלוט וספייסי מיו</div>
+        </div>
+        <div class="showcase-card" onclick="openLightbox('sushi-boutique-4.jpeg')">
+          <img src="sushi-boutique-4.jpeg" alt="רול סושי בציפוי שומשום ואיולי" loading="lazy" />
+          <div class="showcase-caption">ציפוי שומשום קלוי ואיולי הבית</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- סרגל קטגוריות -->
   <nav class="tabs-strip">
     <div class="tabs-strip-inner">
-      <a href="#sec-raw" class="tab-btn active">נאים</a>
-      <a href="#sec-baked-tempura" class="tab-btn">אפוי | טמפורה</a>
-      <a href="#sec-tempura" class="tab-btn">רול טמפורה</a>
-      <a href="#sec-sides" class="tab-btn">חמוצים יפנים</a>
+      <div class="tabs-links">
+        <a href="#sec-raw" class="tab-btn active">נאים</a>
+        <a href="#sec-baked-tempura" class="tab-btn">אפוי | טמפורה</a>
+        <a href="#sec-tempura" class="tab-btn">רול טמפורה</a>
+        <a href="#sec-sides" class="tab-btn">חמוצים יפנים</a>
+      </div>
+      <span class="roll-size-note">כל רול חתוך ל־8 יחידות • כולל ג׳ינג׳ר ווואסאבי</span>
     </div>
   </nav>
 
-  <!-- תפריט + סל הזמנות ורטבים -->
+  <!-- תפריט + פאנל הזמנה כהה בסגנון קופסת שף -->
   <main class="layout-grid">
-    <div id="menu-root"></div>
+    <div>
+      <div id="menu-root"></div>
+
+      <section class="faq-section">
+        <h3>שאלות נפוצות</h3>
+        <details class="faq-item">
+          <summary>כמה יחידות מגיעות בכל רול?</summary>
+          <p>כל רול בתפריט חתוך ל־8 יחידות נדיבות ומגיע עם ג׳ינג׳ר כבוש ווואסאבי בצד, בתוספת 2 רטבים לבחירתכם ללא עלות.</p>
+        </details>
+        <details class="faq-item">
+          <summary>האם אפשר להתאים רול לצמחוני / הריון / ללא מרכיב מסוים?</summary>
+          <p>בהחלט. כל רול מוכן במיוחד עבורכם — כתבו לנו בשדה ״הערות למטבח״ או שלחו הודעה בוואטסאפ ונכין בהתאמה אישית.</p>
+        </details>
+        <details class="faq-item">
+          <summary>איך מתבצע התשלום וההזמנה?</summary>
+          <p>לאחר לחיצה על כפתור השליחה, ההזמנה עוברת מסודרת לוואטסאפ של ישראל לאישור מידי ותיאום שעה. התשלום בביט, פייבוקס או מזומן.</p>
+        </details>
+      </section>
+    </div>
 
     <aside class="order-aside" id="order-aside">
       <div class="aside-header">
-        <h3>ההזמנה שלך</h3>
+        <div class="aside-header-title">
+          <span dir="ltr">Chef's Order Box</span>
+          <h3>ההזמנה שלך</h3>
+        </div>
         <button type="button" class="clear-action" id="clear-btn">נקה הכל</button>
       </div>
 
@@ -969,7 +1461,7 @@
         <div class="cart-empty">בחרו מנות מהתפריט בלחיצה על <strong>+</strong></div>
       </div>
 
-      <!-- אזור רטבים מסודר -->
+      <!-- אזור רטבים -->
       <div class="sauces-card">
         <div class="included-note">
           ✓ כל רול מגיע עם ג׳ינג׳ר כבוש ווואסאבי
@@ -990,13 +1482,29 @@
         </div>
       </div>
 
+      <!-- בחירת איסוף עצמי או משלוח בשכונה בתוך ההזמנה -->
+      <div class="input-group">
+        <label>אופן קבלת ההזמנה *</label>
+        <div class="fulfillment-switch" id="mode-pills">
+          <button type="button" class="mode-pill-btn active" data-mode="pickup">איסוף עצמי</button>
+          <button type="button" class="mode-pill-btn" data-mode="delivery">משלוח בשכונה (ללא עלות)</button>
+        </div>
+        <div class="pickup-hint" id="pickup-hint">
+          <span>📍 יעקב דורי 8, נאות שמיר</span>
+          <span>
+            <a href="https://waze.com/ul?q=%D7%99%D7%A2%D7%A7%D7%91%20%D7%93%D7%95%D7%A8%D7%99%208%20%D7%A8%D7%9E%D7%9C%D7%94&navigate=yes" target="_blank" rel="noopener">Waze</a> •
+            <a href="https://maps.google.com/?q=%D7%99%D7%A2%D7%A7%D7%91+%D7%93%D7%95%D7%A8%D7%99+8+%D7%A8%D7%9E%D7%9C%D7%94" target="_blank" rel="noopener">Maps</a>
+          </span>
+        </div>
+      </div>
+
       <div class="input-group">
         <label for="o-name">שם מלא *</label>
         <input type="text" id="o-name" class="form-control" placeholder="השם שלך" />
       </div>
 
       <div class="input-group hidden" id="o-addr-wrap">
-        <label for="o-address">כתובת למשלוח שכונתי בנאות שמיר (ללא עלות) *</label>
+        <label for="o-address">כתובת למשלוח בשכונה (נאות שמיר) *</label>
         <input type="text" id="o-address" class="form-control" placeholder="רחוב, מספר בית ודירה" />
       </div>
 
@@ -1015,8 +1523,8 @@
       </div>
 
       <div class="input-group">
-        <label for="o-notes">הערות למטבח</label>
-        <input type="text" id="o-notes" class="form-control" placeholder="ללא בצל ירוק וכו׳..." />
+        <label for="o-notes">הערות למטבח / רגישויות</label>
+        <input type="text" id="o-notes" class="form-control" placeholder="ללא בצל ירוק, הריון וכו׳..." />
       </div>
 
       <div class="summary-total-row">
@@ -1039,16 +1547,21 @@
     <span>צפייה בהזמנה ←</span>
   </a>
 
+  <!-- Lightbox להגדלת תמונות -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="תצוגה מוגדלת" />
+  </div>
+
   <footer>
     <strong dir="ltr">Roll Eat — By Israel Edri</strong> • רחוב יעקב דורי 8, נאות שמיר, רמלה • <bdi dir="ltr">054-7976416</bdi>
   </footer>
 
   <script>
     const CATEGORIES = [
-      { id: 'raw', title: 'נאים', bgType: 'raw' },
-      { id: 'baked-tempura', title: 'אפוי | טמפורה', bgType: 'raw' },
-      { id: 'tempura', title: 'רול טמפורה', bgType: 'tempura' },
-      { id: 'sides', title: 'חמוצים יפנים', bgType: 'raw' }
+      { id: 'raw', title: 'נאים', sub: 'דגים טריים • 8 יח׳' },
+      { id: 'baked-tempura', title: 'אפוי | טמפורה', sub: 'צרוב וקריספי • 8 יח׳' },
+      { id: 'tempura', title: 'רול טמפורה', sub: 'רול חם ופריך • 8 יח׳' },
+      { id: 'sides', title: 'חמוצים יפנים', sub: 'ליד הרולים' }
     ];
 
     const ITEMS = [
@@ -1154,16 +1667,29 @@
     const mobileBadge = document.getElementById('mobile-badge');
     const mobileTotal = document.getElementById('mobile-total');
 
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
     function renderMenu() {
+      let itemCounter = 0;
       menuRoot.innerHTML = CATEGORIES.map(cat => {
         const list = ITEMS.filter(i => i.category === cat.id);
         return `
-          <section class="menu-cat-section" id="sec-${cat.id}" data-bg="${cat.bgType}">
+          <section class="menu-cat-section" id="sec-${cat.id}">
             <div class="menu-cat-banner">
               <h2 class="menu-cat-heading">${cat.title}</h2>
+              <span class="menu-cat-sub">${cat.sub}</span>
             </div>
             <div class="items-grid">
               ${list.map(item => {
+                itemCounter++;
+                const numLabel = String(itemCounter).padStart(2, '0');
                 const qty = orderCart[item.id] || 0;
                 const ctrlHtml = qty === 0
                   ? `<button type="button" class="add-square-btn" onclick="changeItem('${item.id}', 1)" aria-label="הוסף">+</button>`
@@ -1176,8 +1702,9 @@
                 return `
                   <article class="item-card ${qty > 0 ? 'selected' : ''}">
                     <div>
-                      <div class="item-top">
+                      <div class="item-header-row">
                         <h3 class="item-name ${item.isHebrew ? 'he-title' : ''}" dir="${item.isHebrew ? 'rtl' : 'ltr'}">${item.name}</h3>
+                        <span class="item-index" dir="ltr">No. ${numLabel}</span>
                       </div>
                       <p class="item-desc">${item.desc}</p>
                     </div>
@@ -1217,7 +1744,7 @@
         const count = paidSauces[s.id] || 0;
         return `
           <div class="paid-sauce-item">
-            <span>${s.name}${count > 0 ? ` <small style="color: var(--accent-terracotta); font-weight: 700;">(+${count * EXTRA_PRICE} ₪)</small>` : ''}</span>
+            <span>${s.name}${count > 0 ? ` <small style="color: var(--accent-gold-bright); font-weight: 700;">(+${count * EXTRA_PRICE} ₪)</small>` : ''}</span>
             <div class="paid-ctrl">
               <button type="button" onclick="changePaidSauce('${s.id}', -1)" aria-label="הפחת">−</button>
               <span style="min-width: 16px; text-align: center; font-weight: 700;">${count}</span>
@@ -1321,21 +1848,16 @@
       btn.classList.add('active');
       mode = btn.dataset.mode;
 
-      const addrBar = document.getElementById('address-bar');
+      const pickupHint = document.getElementById('pickup-hint');
       const addrWrap = document.getElementById('o-addr-wrap');
       const timeLbl = document.getElementById('o-time-label');
 
       if (mode === 'delivery') {
-        addrBar.innerHTML = '<span>🛵 משלוח שכונתי בנאות שמיר ללא עלות</span>';
+        pickupHint.classList.add('hidden');
         addrWrap.classList.remove('hidden');
         timeLbl.textContent = 'שעת משלוח מבוקשת';
       } else {
-        addrBar.innerHTML = `
-          <span>📍 יעקב דורי 8, נאות שמיר, רמלה</span>
-          <a class="nav-map" href="https://waze.com/ul?q=%D7%99%D7%A2%D7%A7%D7%91%20%D7%93%D7%95%D7%A8%D7%99%208%20%D7%A8%D7%9E%D7%9C%D7%94&navigate=yes" target="_blank" rel="noopener">Waze</a>
-          <span>•</span>
-          <a class="nav-map" href="https://maps.google.com/?q=%D7%99%D7%A2%D7%A7%D7%91+%D7%93%D7%95%D7%A8%D7%99+8+%D7%A8%D7%9E%D7%9C%D7%94" target="_blank" rel="noopener">Maps</a>
-        `;
+        pickupHint.classList.remove('hidden');
         addrWrap.classList.add('hidden');
         timeLbl.textContent = 'שעת איסוף מבוקשת';
       }
@@ -1373,7 +1895,7 @@
       if (mode === 'delivery') {
         address = document.getElementById('o-address').value.trim();
         if (!address) {
-          alert('אנא הזינו כתובת למשלוח שכונתי בנאות שמיר.');
+          alert('אנא הזינו כתובת למשלוח בשכונה (נאות שמיר).');
           document.getElementById('o-address').focus();
           return;
         }
@@ -1413,7 +1935,7 @@
       msg += `*שם:* ${name}\n`;
 
       if (mode === 'delivery') {
-        msg += `*אופן קבלה:* משלוח שכונתי ללא עלות (נאות שמיר)\n`;
+        msg += `*אופן קבלה:* משלוח בשכונה ללא עלות (נאות שמיר)\n`;
         msg += `*כתובת למשלוח:* ${address}\n`;
         msg += `*שעת משלוח מבוקשת:* ${time}\n\n`;
       } else {
